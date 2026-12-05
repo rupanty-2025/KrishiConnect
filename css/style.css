@@ -15,6 +15,7 @@
    12. Landing page extras (role selection, toast, image fallback)
    13. Farmer dashboard (farmer.html)
    14. Farmer dashboard — responsive
+   15. Buyer dashboard and shared demo controls
    ========================================================= */
 
 
@@ -979,19 +980,6 @@ address {
 .role-card .btn {
   margin-top: auto;
   align-self: flex-start;
-}
-
-.soon-tag {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  padding: 0.2rem 0.75rem;
-  border: 1px solid #fcd34d;
-  border-radius: 999px;
-  background-color: #fffbeb;
-  color: #8a5a00;
-  font-size: 0.75rem;
-  font-weight: 600;
 }
 
 /* Toast: small pop-up message at the bottom of the screen */
@@ -2394,4 +2382,98 @@ address {
   .panel {
     padding: 1.25rem;
   }
+}
+
+
+/* ---------- 15. Buyer dashboard and shared demo controls ---------- */
+
+/* Sidebar: switch between Farmer and Buyer views, reset demo data */
+.side-demo {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: -0.75rem;
+}
+
+.side-switch,
+.side-reset {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.85rem;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--gray-600);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.side-switch:hover,
+.side-reset:hover {
+  background-color: var(--gray-100);
+  color: var(--gray-900);
+}
+
+.side-switch {
+  color: var(--green-700);
+  font-weight: 600;
+}
+
+/* Marketplace card: farmer name line */
+.tile-farmer {
+  margin-bottom: 0.5rem;
+  color: var(--gray-600);
+  font-size: 0.85rem;
+}
+
+/* My Orders: short explanation of the current status */
+.status-message {
+  color: var(--gray-600);
+  font-size: 0.88rem;
+}
+
+/* Order pop-up: product summary and live total */
+.order-product {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+  padding: 0.9rem;
+  border-radius: 12px;
+  background-color: var(--green-50);
+}
+
+.order-product strong,
+.order-product small {
+  display: block;
+}
+
+.order-product small {
+  color: var(--gray-600);
+}
+
+.order-product .mini-icon {
+  background-color: var(--white);
+}
+
+.total-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #a5d6a7;
+  border-radius: 12px;
+  background-color: var(--green-50);
+  color: var(--gray-600);
+  font-size: 0.9rem;
+}
+
+.total-box strong {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--green-900);
 }

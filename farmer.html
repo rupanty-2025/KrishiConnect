@@ -10,7 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<!-- data-page="farmer" tells js/script.js to start the dashboard code -->
 <body class="dashboard-page" data-page="farmer">
 
   <a href="#main" class="skip-link" id="skip-link">Skip to main content</a>
@@ -50,6 +49,11 @@
         </div>
       </div>
 
+      <div class="side-demo">
+        <a href="buyer.html" class="side-switch">🏪 Switch to Buyer view</a>
+        <button type="button" class="side-reset" id="reset-demo-btn">↺ Reset demo data</button>
+      </div>
+
       <a href="index.html" class="side-back"><span aria-hidden="true">←</span> Back to Home</a>
     </aside>
 
@@ -69,8 +73,8 @@
 
       <main class="dash-content" id="main" tabindex="-1">
         <p class="demo-banner" role="note">
-          <strong>Prototype:</strong> the farmer, products and orders on this page are fictional demo data.
-          Your changes work in this browser tab only and reset when you reload the page.
+          <strong>Prototype:</strong> all farmers, buyers, products and orders are fictional demo data.
+          Changes are shared with the Buyer view in this browser tab and are cleared when you close the tab.
         </p>
 
         <!-- ========== SECTION: DASHBOARD OVERVIEW ========== -->
@@ -242,7 +246,7 @@
               <div class="form-field full">
                 <label for="product-image">Product Image (optional)</label>
                 <input type="file" id="product-image" accept="image/*" aria-describedby="product-image-hint product-image-error">
-                <p class="field-hint" id="product-image-hint">The image stays in your browser for a preview only. Nothing is uploaded. Max 5 MB.</p>
+                <p class="field-hint" id="product-image-hint">The image stays in your browser (nothing is uploaded) and is shown to buyers in this demo. Max 5 MB.</p>
                 <p class="field-error" id="product-image-error"></p>
                 <div class="image-preview" id="image-preview" hidden>
                   <img id="image-preview-img" src="" alt="Preview of the selected product image">
@@ -291,7 +295,7 @@
         <section class="dash-section" id="section-orders" aria-labelledby="orders-heading" hidden>
           <div class="section-head">
             <div>
-              <h2 id="orders-heading" tabindex="-1">Orders</h2>
+              <h2 id="orders-heading" tabindex="-1">Incoming Orders</h2>
               <p>Incoming orders from buyers. Accept, reject and update each order as it moves forward.</p>
             </div>
             <span class="demo-tag-inline">Sample orders</span>
@@ -403,6 +407,9 @@
   <!-- Small pop-up message for feedback after actions -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Order matters: shared data, then shared helpers, then this page's code -->
+  <script src="js/data.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/farmer.js"></script>
 </body>
 </html>
