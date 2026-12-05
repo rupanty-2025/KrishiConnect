@@ -7,10 +7,12 @@
   <title>KrishiConnect | Farm to Business, Directly</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Poppins and Inter for English; Hind Siliguri for Bangla text (and the ৳ sign) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- Text marked with data-i18n is translated by js/i18n.js when BN is chosen -->
 
   <!-- ==================== HEADER / NAVIGATION ==================== -->
   <header class="site-header">
@@ -22,19 +24,23 @@
 
       <!-- Checkbox hack: opens/closes the mobile menu without JavaScript -->
       <input type="checkbox" id="nav-toggle" class="nav-toggle">
-      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu" data-i18n-aria>
         <span></span>
       </label>
 
       <div class="nav-menu">
         <ul class="nav-links">
-          <li><a href="#home" class="active">Home</a></li>
-          <li><a href="buyer.html#marketplace">Marketplace</a></li>
-          <li><a href="farmer.html">For Farmers</a></li>
-          <li><a href="#about">About</a></li>
+          <li><a href="#home" class="active" data-i18n>Home</a></li>
+          <li><a href="buyer.html#marketplace" data-i18n>Marketplace</a></li>
+          <li><a href="farmer.html" data-i18n>For Farmers</a></li>
+          <li><a href="#about" data-i18n>About</a></li>
         </ul>
         <div class="nav-actions">
-          <a href="#roles" class="btn btn-primary btn-small">Get Started</a>
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria>
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="bn" aria-pressed="false">BN</button>
+          </div>
+          <a href="#roles" class="btn btn-primary btn-small" data-i18n>Get Started</a>
         </div>
       </div>
     </nav>
@@ -46,21 +52,21 @@
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div class="hero-content">
-          <p class="eyebrow">Bangladesh's farm-to-business marketplace</p>
-          <h1>Connecting Farmers Directly to <span class="highlight">Better Opportunities</span></h1>
-          <p class="hero-text">
+          <p class="eyebrow" data-i18n>Bangladesh's farm-to-business marketplace</p>
+          <h1><span data-i18n>Connecting Farmers Directly to</span> <span class="highlight" data-i18n>Better Opportunities</span></h1>
+          <p class="hero-text" data-i18n>
             KrishiConnect helps farmers across Bangladesh showcase their produce, connect
             with grocery shops, wholesalers, restaurants and supermarkets, and manage
             every order transparently, from listing to delivery.
           </p>
           <div class="hero-buttons">
-            <a href="farmer.html" class="btn btn-primary">Continue as Farmer</a>
-            <a href="buyer.html" class="btn btn-outline">Explore as Buyer</a>
+            <a href="farmer.html" class="btn btn-primary" data-i18n>Continue as Farmer</a>
+            <a href="buyer.html" class="btn btn-outline" data-i18n>Explore as Buyer</a>
           </div>
           <ul class="hero-points">
-            <li>Direct farmer-to-buyer trade</li>
-            <li>Transparent pricing in BDT</li>
-            <li>Simple order tracking</li>
+            <li data-i18n>Direct farmer-to-buyer trade</li>
+            <li data-i18n>Transparent pricing in BDT</li>
+            <li data-i18n>Simple order tracking</li>
           </ul>
         </div>
 
@@ -73,8 +79,8 @@
           <div class="hero-badge">
             <span class="badge-icon" aria-hidden="true">✓</span>
             <div>
-              <strong>Verified Farmers</strong>
-              <small>Quality-checked listings</small>
+              <strong data-i18n>Verified Farmers</strong>
+              <small data-i18n>Quality-checked listings</small>
             </div>
           </div>
         </div>
@@ -85,34 +91,34 @@
     <section class="section roles" id="roles">
       <div class="container">
         <header class="section-header">
-          <p class="eyebrow">Get started</p>
-          <h2>Choose How You Use KrishiConnect</h2>
-          <p>Farmers and buyers get different interfaces, each designed around their own work.</p>
+          <p class="eyebrow" data-i18n>Get started</p>
+          <h2 data-i18n>Choose How You Use KrishiConnect</h2>
+          <p data-i18n>Farmers and buyers get different interfaces, each designed around their own work.</p>
         </header>
 
         <div class="role-grid">
           <article class="role-card role-farmer">
             <div class="role-icon" aria-hidden="true">👨‍🌾</div>
-            <h3>I'm a Farmer</h3>
-            <p>Manage your farm business from one simple dashboard.</p>
+            <h3 data-i18n>I'm a Farmer</h3>
+            <p data-i18n>Manage your farm business from one simple dashboard.</p>
             <ul class="benefit-list">
-              <li>List produce with your own price</li>
-              <li>Review and accept buyer orders</li>
-              <li>Update and track order progress</li>
+              <li data-i18n>List produce with your own price</li>
+              <li data-i18n>Review and accept buyer orders</li>
+              <li data-i18n>Update and track order progress</li>
             </ul>
-            <a href="farmer.html" class="btn btn-primary">Continue as Farmer</a>
+            <a href="farmer.html" class="btn btn-primary" data-i18n>Continue as Farmer</a>
           </article>
 
           <article class="role-card role-buyer">
             <div class="role-icon" aria-hidden="true">🏪</div>
-            <h3>I'm a Buyer</h3>
-            <p>Grocery shops, wholesalers, restaurants and supermarkets.</p>
+            <h3 data-i18n>I'm a Buyer</h3>
+            <p data-i18n>Grocery shops, wholesalers, restaurants and supermarkets.</p>
             <ul class="benefit-list">
-              <li>Browse produce directly from farms</li>
-              <li>Place bulk orders at agreed prices</li>
-              <li>Follow each order to delivery</li>
+              <li data-i18n>Browse produce directly from farms</li>
+              <li data-i18n>Place bulk orders at agreed prices</li>
+              <li data-i18n>Follow each order to delivery</li>
             </ul>
-            <a href="buyer.html" class="btn btn-outline">Explore as Buyer</a>
+            <a href="buyer.html" class="btn btn-outline" data-i18n>Explore as Buyer</a>
           </article>
         </div>
       </div>
@@ -122,29 +128,29 @@
     <section class="section how-it-works" id="how-it-works">
       <div class="container">
         <header class="section-header">
-          <p class="eyebrow">Simple process</p>
-          <h2>How KrishiConnect Works</h2>
-          <p>Three easy steps take produce from the farm gate to your business.</p>
+          <p class="eyebrow" data-i18n>Simple process</p>
+          <h2 data-i18n>How KrishiConnect Works</h2>
+          <p data-i18n>Three easy steps take produce from the farm gate to your business.</p>
         </header>
 
         <ol class="steps">
           <li class="step-card">
             <span class="step-number">1</span>
             <div class="step-icon" aria-hidden="true">📋</div>
-            <h3>Farmers List Produce</h3>
-            <p>Farmers add their crops with quantity, quality grade, harvest date and asking price.</p>
+            <h3 data-i18n>Farmers List Produce</h3>
+            <p data-i18n>Farmers add their crops with quantity, quality grade, harvest date and asking price.</p>
           </li>
           <li class="step-card">
             <span class="step-number">2</span>
             <div class="step-icon" aria-hidden="true">🤝</div>
-            <h3>Buyers Browse &amp; Order</h3>
-            <p>Businesses search by crop, district or price, then place orders or send bulk requests.</p>
+            <h3 data-i18n>Buyers Browse &amp; Order</h3>
+            <p data-i18n>Businesses search by crop, district or price, then place orders or send bulk requests.</p>
           </li>
           <li class="step-card">
             <span class="step-number">3</span>
             <div class="step-icon" aria-hidden="true">🚚</div>
-            <h3>Deliver &amp; Get Paid</h3>
-            <p>Produce is dispatched to the buyer and the farmer receives payment directly.</p>
+            <h3 data-i18n>Deliver &amp; Get Paid</h3>
+            <p data-i18n>Produce is dispatched to the buyer and the farmer receives payment directly.</p>
           </li>
         </ol>
       </div>
@@ -154,32 +160,32 @@
     <section class="section benefits" id="benefits">
       <div class="container">
         <header class="section-header">
-          <p class="eyebrow">Why KrishiConnect</p>
-          <h2>Built for Both Sides of the Market</h2>
-          <p>A fairer, faster and more transparent way to trade agricultural produce.</p>
+          <p class="eyebrow" data-i18n>Why KrishiConnect</p>
+          <h2 data-i18n>Built for Both Sides of the Market</h2>
+          <p data-i18n>A fairer, faster and more transparent way to trade agricultural produce.</p>
         </header>
 
         <div class="benefits-grid">
           <article class="benefit-panel benefit-farmers">
-            <h3><span aria-hidden="true">👩‍🌾</span> For Farmers</h3>
+            <h3><span aria-hidden="true">👩‍🌾</span> <span data-i18n>For Farmers</span></h3>
             <ul class="benefit-list">
-              <li><strong>Fairer prices</strong> — sell directly and keep more of what you earn.</li>
-              <li><strong>Wider reach</strong> — connect with buyers beyond your local haat.</li>
-              <li><strong>Price visibility</strong> — see market rates before you sell.</li>
-              <li><strong>Reliable demand</strong> — receive bulk and repeat orders.</li>
+              <li><strong data-i18n>Fairer prices</strong> <span data-i18n>— sell directly and keep more of what you earn.</span></li>
+              <li><strong data-i18n>Wider reach</strong> <span data-i18n>— connect with buyers beyond your local haat.</span></li>
+              <li><strong data-i18n>Price visibility</strong> <span data-i18n>— see market rates before you sell.</span></li>
+              <li><strong data-i18n>Reliable demand</strong> <span data-i18n>— receive bulk and repeat orders.</span></li>
             </ul>
-            <a href="farmer.html" class="btn btn-primary">Continue as Farmer</a>
+            <a href="farmer.html" class="btn btn-primary" data-i18n>Continue as Farmer</a>
           </article>
 
           <article class="benefit-panel benefit-buyers">
-            <h3><span aria-hidden="true">🏪</span> For Buyers</h3>
+            <h3><span aria-hidden="true">🏪</span> <span data-i18n>For Buyers</span></h3>
             <ul class="benefit-list">
-              <li><strong>Fresher produce</strong> — fewer hands means less time in transit.</li>
-              <li><strong>Known sources</strong> — see who grew your produce and where.</li>
-              <li><strong>Lower costs</strong> — cut out layers of commission.</li>
-              <li><strong>Bulk sourcing</strong> — order large volumes from multiple farms.</li>
+              <li><strong data-i18n>Fresher produce</strong> <span data-i18n>— fewer hands means less time in transit.</span></li>
+              <li><strong data-i18n>Known sources</strong> <span data-i18n>— see who grew your produce and where.</span></li>
+              <li><strong data-i18n>Lower costs</strong> <span data-i18n>— cut out layers of commission.</span></li>
+              <li><strong data-i18n>Bulk sourcing</strong> <span data-i18n>— order large volumes from multiple farms.</span></li>
             </ul>
-            <a href="buyer.html#marketplace" class="btn btn-outline">Start Sourcing</a>
+            <a href="buyer.html#marketplace" class="btn btn-outline" data-i18n>Start Sourcing</a>
           </article>
         </div>
       </div>
@@ -189,21 +195,21 @@
     <section class="section featured" id="featured">
       <div class="container">
         <header class="section-header">
-          <p class="eyebrow">Marketplace preview</p>
-          <h2>Featured Produce</h2>
-          <p>A preview of what buyers will find on KrishiConnect.</p>
+          <p class="eyebrow" data-i18n>Marketplace preview</p>
+          <h2 data-i18n>Featured Produce</h2>
+          <p data-i18n>A preview of what buyers will find on KrishiConnect.</p>
         </header>
 
         <p class="demo-notice" role="note">
-          <strong>Demo data:</strong> the products, farmers, prices and locations below are
-          sample listings for prototype purposes only.
+          <strong data-i18n>Demo data:</strong> <span data-i18n>the products, farmers, prices and locations below are
+          sample listings for prototype purposes only.</span>
         </p>
 
         <div class="product-grid">
           <article class="product-card">
             <div class="product-image">
               <img src="https://placehold.co/400x280/e8f5e9/2e7d32?text=Aman+Rice" alt="Placeholder image for Aman rice" data-fallback="🧺 Aman Rice (sample)" width="400" height="280" loading="lazy">
-              <span class="demo-tag">Sample</span>
+              <span class="demo-tag" data-i18n>Sample</span>
             </div>
             <div class="product-body">
               <h3>Aman Rice</h3>
@@ -218,7 +224,7 @@
           <article class="product-card">
             <div class="product-image">
               <img src="https://placehold.co/400x280/fff3e0/e65100?text=Potatoes" alt="Placeholder image for potatoes" data-fallback="🧺 Potatoes (sample)" width="400" height="280" loading="lazy">
-              <span class="demo-tag">Sample</span>
+              <span class="demo-tag" data-i18n>Sample</span>
             </div>
             <div class="product-body">
               <h3>Diamond Potatoes</h3>
@@ -233,7 +239,7 @@
           <article class="product-card">
             <div class="product-image">
               <img src="https://placehold.co/400x280/fffde7/f57f17?text=Mangoes" alt="Placeholder image for mangoes" data-fallback="🧺 Mangoes (sample)" width="400" height="280" loading="lazy">
-              <span class="demo-tag">Sample</span>
+              <span class="demo-tag" data-i18n>Sample</span>
             </div>
             <div class="product-body">
               <h3>Himsagar Mangoes</h3>
@@ -248,7 +254,7 @@
           <article class="product-card">
             <div class="product-image">
               <img src="https://placehold.co/400x280/fce4ec/c62828?text=Red+Lentils" alt="Placeholder image for red lentils" data-fallback="🧺 Red Lentils (sample)" width="400" height="280" loading="lazy">
-              <span class="demo-tag">Sample</span>
+              <span class="demo-tag" data-i18n>Sample</span>
             </div>
             <div class="product-body">
               <h3>Red Lentils (Masoor)</h3>
@@ -262,7 +268,54 @@
         </div>
 
         <div class="center">
-          <a href="buyer.html#marketplace" class="btn btn-outline">View Full Marketplace</a>
+          <a href="buyer.html#marketplace" class="btn btn-outline" data-i18n>View Full Marketplace</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROUND 2 PREVIEWS (SIMULATED) ==================== -->
+    <section class="section round2" id="round-2">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow" data-i18n>Coming next</p>
+          <h2 data-i18n>Smart Tools for Farmers</h2>
+          <p data-i18n>Previews of two tools we plan to build in Round 2. Both run on sample data in this prototype.</p>
+        </header>
+
+        <div class="round2-grid">
+          <!-- DAM Fair-Price Advisor preview (sample prices, js/ai-demo.js) -->
+          <article class="ai-panel">
+            <div class="ai-panel-top">
+              <h3><span aria-hidden="true">⚖️</span> <span data-i18n>DAM Fair-Price Advisor</span></h3>
+              <span class="r2-badge" data-i18n>Planned Round 2 Feature</span>
+            </div>
+            <p class="ai-desc" data-i18n>Suggests a fair price range for a crop, based on reference market prices.</p>
+            <div class="form-field">
+              <label for="preview-crop" data-i18n>Choose a crop</label>
+              <select id="preview-crop" class="input"></select>
+            </div>
+            <div id="preview-advice" aria-live="polite"></div>
+            <p class="ai-note" data-i18n>Demo with sample data. These are sample prices, not official DAM (Department of Agricultural Marketing) prices.</p>
+          </article>
+
+          <!-- Bangla Voice-to-Listing preview -->
+          <article class="ai-panel">
+            <div class="ai-panel-top">
+              <h3><span aria-hidden="true">🎙️</span> <span data-i18n>Bangla Voice-to-Listing</span></h3>
+              <span class="r2-badge" data-i18n>Planned Round 2 Feature</span>
+            </div>
+            <p class="ai-desc" data-i18n>Farmers speak a listing in Bangla and the form fills itself in.</p>
+            <blockquote class="voice-sample" lang="bn">“আমার কাছে ৫০০ কেজি টমেটো আছে। প্রতি কেজি ৪৫ টাকা। বগুড়া সদর থেকে।”</blockquote>
+            <p class="voice-fills"><span data-i18n>Fills the form automatically:</span></p>
+            <ul class="voice-fields">
+              <li lang="bn">টমেটো</li>
+              <li>500 kg</li>
+              <li>৳45 / kg</li>
+              <li lang="bn">বগুড়া সদর</li>
+            </ul>
+            <a href="farmer.html#add-produce" class="btn btn-primary btn-sm" data-i18n>Try it in the Farmer Dashboard</a>
+            <p class="ai-note" data-i18n>Simulated demo: no real microphone or speech recognition is used.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -271,72 +324,75 @@
     <section class="cta" id="about">
       <div class="container cta-inner">
         <div>
-          <h2>About KrishiConnect</h2>
-          <p>
+          <h2 data-i18n>About KrishiConnect</h2>
+          <p data-i18n>
             We believe the people who grow Bangladesh's food deserve a fair share of its value.
             KrishiConnect is building a direct, transparent marketplace between farmers and businesses.
           </p>
         </div>
         <div class="cta-buttons">
-          <a href="farmer.html" class="btn btn-light">Continue as Farmer</a>
-          <a href="buyer.html" class="btn btn-outline-light">Explore as Buyer</a>
+          <a href="farmer.html" class="btn btn-light" data-i18n>Continue as Farmer</a>
+          <a href="buyer.html" class="btn btn-outline-light" data-i18n>Explore as Buyer</a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
+  <!-- ==================== FOOTER (same on every page) ==================== -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="#home" class="logo logo-light">
+        <a href="index.html#home" class="logo logo-light">
           <span class="logo-icon" aria-hidden="true">🌾</span>
           Krishi<span class="logo-accent">Connect</span>
         </a>
-        <p>Connecting Bangladeshi farmers directly with the businesses that buy their produce.</p>
+        <p data-i18n>Connecting Bangladeshi farmers directly with the businesses that buy their produce.</p>
       </div>
 
       <nav class="footer-col" aria-label="Footer navigation">
-        <h3>Explore</h3>
+        <h3 data-i18n>Explore</h3>
         <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="buyer.html#marketplace">Marketplace</a></li>
-          <li><a href="farmer.html">For Farmers</a></li>
-          <li><a href="#about">About</a></li>
+          <li><a href="index.html#home" data-i18n>Home</a></li>
+          <li><a href="buyer.html#marketplace" data-i18n>Marketplace</a></li>
+          <li><a href="farmer.html" data-i18n>For Farmers</a></li>
+          <li><a href="index.html#about" data-i18n>About</a></li>
         </ul>
       </nav>
 
       <div class="footer-col">
-        <h3>Get Started</h3>
+        <h3 data-i18n>Get Started</h3>
         <ul>
-          <li><a href="#roles">Choose Your Role</a></li>
-          <li><a href="farmer.html">Farmer Dashboard</a></li>
-          <li><a href="buyer.html">Buyer Dashboard</a></li>
-          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="index.html#roles" data-i18n>Choose Your Role</a></li>
+          <li><a href="farmer.html" data-i18n>Farmer Dashboard</a></li>
+          <li><a href="buyer.html" data-i18n>Buyer Dashboard</a></li>
+          <li><a href="index.html#how-it-works" data-i18n>How It Works</a></li>
         </ul>
       </div>
 
-      <address class="footer-col">
-        <h3>Contact</h3>
-        <ul>
-          <li>📍 [Office address], Dhaka, Bangladesh</li>
-          <li>📞 <a href="tel:+8800000000000">+880 0000-000000</a></li>
-          <li>✉️ <a href="mailto:info@example.com">info@example.com</a></li>
+      <div class="footer-col">
+        <h3 data-i18n>Team</h3>
+        <ul class="footer-team">
+          <li><strong>Team UNITED_NARI_S</strong></li>
+          <li data-i18n>Department of Computer Science and Engineering</li>
+          <li data-i18n>University of Dhaka</li>
         </ul>
-      </address>
+      </div>
     </div>
 
     <div class="footer-bottom">
       <div class="container">
-        <p>&copy; 2026 KrishiConnect. Prototype for demonstration purposes.</p>
+        <p data-i18n>© 2026 KrishiConnect. Prototype for demonstration purposes.</p>
       </div>
     </div>
   </footer>
 
-  <!-- Small pop-up message used for "coming soon" notices -->
+  <!-- Small pop-up message -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Order matters: language first, then shared helpers, then the Round 2 previews -->
+  <script src="js/i18n.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/ai-demo.js"></script>
 </body>
 </html>

@@ -1,7 +1,8 @@
 /* =========================================================
    KrishiConnect — Buyer dashboard (js/buyer.js)
    ---------------------------------------------------------
-   Runs on buyer.html only. Needs data.js and script.js first.
+   Runs on buyer.html only. Needs data.js, i18n.js and
+   script.js first.
 
    The buyer works with the SAME shared data as the farmer:
    - Marketplace shows every Active product with stock left
@@ -11,6 +12,9 @@
      ONE order record that the farmer also sees.
    - My Orders and Order Tracking read that same record, so
      the farmer's status updates show up here.
+
+   All text shown to the user goes through t() (js/i18n.js),
+   so it appears in English or Bangla.
 
    Sections:
    B1. Settings and page state
@@ -33,7 +37,7 @@ const BUYER_SECTIONS = {
   "tracking": "Order Tracking"
 };
 
-// What the buyer is told at each order status.
+// What the buyer is told at each order status (English; t() translates).
 const BUYER_STATUS_MESSAGES = {
   "Pending": "Waiting for the farmer to accept your order.",
   "Confirmed": "The farmer confirmed your order and is preparing the produce.",
@@ -70,7 +74,11 @@ function findMyOrder(id) {
 
 function farmerLabel(farmerId) {
   const farmer = findFarmer(farmerId);
-  return farmer ? farmer.name + " · " + farmer.farm : "Unknown farmer";
+  return farmer ? farmer.name + " · " + farmer.farm : t("Unknown farmer");
+}
+
+function statusMessage(order) {
+  return t(BUYER_STATUS_MESSAGES[order.status]);
 }
 
 
@@ -108,14 +116,18 @@ function renderStats() {
     .reduce((sum, order) => sum + orderTotal(order), 0);
 
   byId("stat-available").textContent = products.length;
-  byId("stat-available-note").textContent = "From " + farmerCount + " farmer" + (farmerCount === 1 ? "" : "s");
+  byId("stat-available-note").textContent = farmerCount === 1
+    ? t("From 1 farmer")
+    : t("From {n} farmers", { n: farmerCount });
   byId("stat-active").textContent = active.length;
-  byId("stat-active-note").textContent = pending + " waiting for farmer confirmation";
+  byId("stat-active-note").textContent = t("{n} waiting for farmer confirmation", { n: pending });
   byId("stat-delivered").textContent = delivered;
   byId("stat-value").textContent = formatTaka(totalValue);
 
-  byId("qa-market-note").textContent = products.length + " products available now";
-  byId("qa-orders-note").textContent = active.length + " order" + (active.length === 1 ? "" : "s") + " in progress";
+  byId("qa-market-note").textContent = t("{n} products available now", { n: products.length });
+  byId("qa-orders-note").textContent = active.length === 1
+    ? t("1 order in progress")
+    : t("{n} orders in progress", { n: active.length });
 
   const badge = byId("nav-active-badge");
   badge.textContent = active.length;
@@ -125,23 +137,26 @@ function renderStats() {
 function renderRecentLists() {
   const recentProducts = marketplaceProducts().slice(0, 4);
   byId("recent-products").innerHTML = recentProducts.length === 0
-    ? `<li class="mini-empty">No products are available right now.</li>`
-    : recentProducts.map((product) => `
+    ? `<li class="mini-empty">${t("No products are available right now.")}</li>`
+    : recentProducts.map((product) => {
+        const farmer = findFarmer(product.farmerId);
+        return `
         <li>
           <span class="mini-icon">${productVisualHTML(product, "")}</span>
           <span class="mini-main">
             <strong>${escapeHTML(product.name)}</strong>
-            <small>${escapeHTML(findFarmer(product.farmerId) ? findFarmer(product.farmerId).name : "")} · ${escapeHTML(product.location)}</small>
+            <small>${escapeHTML(farmer ? farmer.name : t("Unknown farmer"))} · ${escapeHTML(product.location)}</small>
           </span>
           <span class="mini-side">
-            ${formatTaka(product.price)}/${product.unit}
-            <button type="button" class="link-btn" data-action="order" data-id="${product.id}">Order</button>
+            ${formatTaka(product.price)}/${unitLabel(product.unit)}
+            <button type="button" class="link-btn" data-action="order" data-id="${product.id}">${t("Order")}</button>
           </span>
-        </li>`).join("");
+        </li>`;
+      }).join("");
 
   const recentOrders = myOrders().slice(0, 4);
   byId("recent-orders").innerHTML = recentOrders.length === 0
-    ? `<li class="mini-empty">No orders yet. <a href="#marketplace" class="link-btn">Browse the marketplace</a></li>`
+    ? `<li class="mini-empty">${t("No orders yet.")} <a href="#marketplace" class="link-btn">${t("Browse the marketplace")}</a></li>`
     : recentOrders.map((order) => `
         <li>
           <span class="mini-main">
@@ -150,7 +165,7 @@ function renderRecentLists() {
           </span>
           <span class="mini-side">
             ${statusBadgeHTML(order.status)}
-            <button type="button" class="link-btn" data-action="track" data-id="${order.id}">Track</button>
+            <button type="button" class="link-btn" data-action="track" data-id="${order.id}">${t("Track")}</button>
           </span>
         </li>`).join("");
 }
@@ -168,21 +183,21 @@ function renderMarketplace() {
   });
 
   byId("market-grid").innerHTML = visible.map(marketCardHTML).join("");
-  byId("market-count").textContent = "Showing " + visible.length + " of " + products.length + " products";
+  byId("market-count").textContent = t("Showing {shown} of {total} products", { shown: visible.length, total: products.length });
 
   const empty = byId("market-empty");
   if (products.length === 0) {
     empty.innerHTML = `
       <div class="empty-icon" aria-hidden="true">🌱</div>
-      <h3>No produce available right now</h3>
-      <p>When farmers list new produce, it will appear here.</p>`;
+      <h3>${t("No produce available right now")}</h3>
+      <p>${t("When farmers list new produce, it will appear here.")}</p>`;
     empty.hidden = false;
   } else if (visible.length === 0) {
     empty.innerHTML = `
       <div class="empty-icon" aria-hidden="true">🔍</div>
-      <h3>No matching products</h3>
-      <p>Try a different search word or category.</p>
-      <button type="button" class="btn btn-outline btn-sm" data-action="clear-market-filters">Clear filters</button>`;
+      <h3>${t("No matching products")}</h3>
+      <p>${t("Try a different search word or category.")}</p>
+      <button type="button" class="btn btn-outline btn-sm" data-action="clear-market-filters">${t("Clear filters")}</button>`;
     empty.hidden = false;
   } else {
     empty.hidden = true;
@@ -196,19 +211,19 @@ function marketCardHTML(product) {
         ${productVisualHTML(product, "tile-icon")}
       </div>
       <div class="tile-body">
-        <p class="tile-category">${escapeHTML(product.category)}</p>
+        <p class="tile-category">${escapeHTML(t(product.category))}</p>
         <h3>${escapeHTML(product.name)}</h3>
         <p class="tile-farmer">👨‍🌾 ${escapeHTML(farmerLabel(product.farmerId))}</p>
-        <p class="tile-price">${formatTaka(product.price)} <span>/ ${product.unit}</span></p>
+        <p class="tile-price">${formatTaka(product.price)} <span>/ ${unitLabel(product.unit)}</span></p>
         <dl class="facts">
-          <div><dt>Available</dt><dd>${formatQuantity(product.quantity, product.unit)}</dd></div>
-          <div><dt>Location</dt><dd>${escapeHTML(product.location)}</dd></div>
-          <div><dt>Harvested</dt><dd>${formatDate(product.harvestDate)}</dd></div>
+          <div><dt>${t("Available")}</dt><dd>${formatQuantity(product.quantity, product.unit)}</dd></div>
+          <div><dt>${t("Location")}</dt><dd>${escapeHTML(product.location)}</dd></div>
+          <div><dt>${t("Harvested")}</dt><dd>${formatDate(product.harvestDate)}</dd></div>
         </dl>
       </div>
       <div class="tile-actions">
-        <button type="button" class="btn btn-ghost btn-sm" data-action="view" data-id="${product.id}">View Details</button>
-        <button type="button" class="btn btn-primary btn-sm" data-action="order" data-id="${product.id}">Order</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="view" data-id="${product.id}">${t("View Details")}</button>
+        <button type="button" class="btn btn-primary btn-sm" data-action="order" data-id="${product.id}">${t("Order")}</button>
       </div>
     </article>`;
 }
@@ -220,7 +235,7 @@ function renderOrders() {
     const count = status === "All" ? orders.length : orders.filter((order) => order.status === status).length;
     const pressed = status === orderStatusFilter;
     return `<button type="button" class="chip" data-filter="${status}" aria-pressed="${pressed}">
-              ${status}<span class="chip-count">(${count})</span>
+              ${t(status)}<span class="chip-count">(${count})</span>
             </button>`;
   });
   byId("order-filters").innerHTML = chips.join("");
@@ -233,19 +248,19 @@ function renderOrders() {
   });
 
   byId("order-list").innerHTML = visible.map(orderCardHTML).join("");
-  byId("order-count").textContent = "Showing " + visible.length + " of " + orders.length + " orders";
+  byId("order-count").textContent = t("Showing {shown} of {total} orders", { shown: visible.length, total: orders.length });
 
   const empty = byId("orders-empty");
   empty.hidden = visible.length > 0;
   empty.innerHTML = orders.length === 0
     ? `<div class="empty-icon" aria-hidden="true">🧾</div>
-       <h3>No orders yet</h3>
-       <p>Find produce in the marketplace and place your first demo order.</p>
-       <a href="#marketplace" class="btn btn-primary btn-sm">Browse Marketplace</a>`
+       <h3>${t("No orders yet")}</h3>
+       <p>${t("Find produce in the marketplace and place your first demo order.")}</p>
+       <a href="#marketplace" class="btn btn-primary btn-sm">${t("Browse Marketplace")}</a>`
     : `<div class="empty-icon" aria-hidden="true">🧾</div>
-       <h3>No orders found</h3>
-       <p>No orders match this status or search.</p>
-       <button type="button" class="btn btn-outline btn-sm" data-action="clear-order-filters">Show all orders</button>`;
+       <h3>${t("No orders found")}</h3>
+       <p>${t("No orders match this status or search.")}</p>
+       <button type="button" class="btn btn-outline btn-sm" data-action="clear-order-filters">${t("Show all orders")}</button>`;
 }
 
 function orderCardHTML(order) {
@@ -259,17 +274,17 @@ function orderCardHTML(order) {
         ${statusBadgeHTML(order.status)}
       </div>
       <dl class="order-grid">
-        <div><dt>Farmer</dt><dd>${escapeHTML(farmerLabel(order.farmerId))}</dd></div>
-        <div><dt>Quantity</dt><dd>${formatQuantity(order.quantity, order.unit)}</dd></div>
-        <div><dt>Agreed price</dt><dd>${formatTaka(order.price)} / ${order.unit}</dd></div>
-        <div class="order-total"><dt>Total price</dt><dd>${formatTaka(orderTotal(order))}</dd></div>
-        <div><dt>Order date</dt><dd>${formatDate(order.date)}</dd></div>
-        <div><dt>Deliver to</dt><dd>${escapeHTML(order.location)}</dd></div>
+        <div><dt>${t("Farmer")}</dt><dd>${escapeHTML(farmerLabel(order.farmerId))}</dd></div>
+        <div><dt>${t("Quantity")}</dt><dd>${formatQuantity(order.quantity, order.unit)}</dd></div>
+        <div><dt>${t("Agreed price")}</dt><dd>${formatTaka(order.price)} / ${unitLabel(order.unit)}</dd></div>
+        <div class="order-total"><dt>${t("Total price")}</dt><dd>${formatTaka(orderTotal(order))}</dd></div>
+        <div><dt>${t("Order date")}</dt><dd>${formatDate(order.date)}</dd></div>
+        <div><dt>${t("Deliver to")}</dt><dd>${escapeHTML(order.location)}</dd></div>
       </dl>
       <div class="order-actions">
-        <span class="status-message">${BUYER_STATUS_MESSAGES[order.status]}</span>
+        <span class="status-message">${statusMessage(order)}</span>
         ${order.status !== "Rejected"
-          ? `<button type="button" class="btn btn-ghost btn-sm push-right" data-action="track" data-id="${order.id}">🚚 Track order</button>`
+          ? `<button type="button" class="btn btn-ghost btn-sm push-right" data-action="track" data-id="${order.id}">${t("🚚 Track order")}</button>`
           : ""}
       </div>
     </article>`;
@@ -285,15 +300,15 @@ function renderTracking() {
 
   const select = byId("track-select");
   select.innerHTML = orders.map((order) =>
-    `<option value="${order.id}">${order.id} · ${escapeHTML(order.product)} (${order.status})</option>`
+    `<option value="${order.id}">${order.id} · ${escapeHTML(order.product)} (${escapeHTML(t(order.status))})</option>`
   ).join("");
   select.value = trackedOrderId;
 
   const order = findMyOrder(trackedOrderId);
   if (!order) {
     byId("track-summary").innerHTML = `
-      <p class="mini-empty">You have no orders to track yet.</p>
-      <a href="#marketplace" class="btn btn-primary btn-sm">Browse Marketplace</a>`;
+      <p class="mini-empty">${t("You have no orders to track yet.")}</p>
+      <a href="#marketplace" class="btn btn-primary btn-sm">${t("Browse Marketplace")}</a>`;
     byId("track-timeline").innerHTML = "";
     return;
   }
@@ -301,18 +316,18 @@ function renderTracking() {
   const farmer = findFarmer(order.farmerId);
   byId("track-summary").innerHTML = `
     <dl class="facts">
-      <div><dt>Order ID</dt><dd>${order.id}</dd></div>
-      <div><dt>Product</dt><dd>${escapeHTML(order.product)}</dd></div>
-      <div><dt>Farmer</dt><dd>${escapeHTML(farmer ? farmer.name : "Unknown")}</dd></div>
-      <div><dt>Farm</dt><dd>${escapeHTML(farmer ? farmer.farm : "—")}</dd></div>
-      <div><dt>Quantity</dt><dd>${formatQuantity(order.quantity, order.unit)}</dd></div>
-      <div><dt>Total price</dt><dd>${formatTaka(orderTotal(order))}</dd></div>
-      <div><dt>Order date</dt><dd>${formatDate(order.date)}</dd></div>
-      <div><dt>Delivery location</dt><dd>${escapeHTML(order.location)}</dd></div>
-      <div><dt>Current status</dt><dd>${statusBadgeHTML(order.status)}</dd></div>
+      <div><dt>${t("Order ID")}</dt><dd>${order.id}</dd></div>
+      <div><dt>${t("Product")}</dt><dd>${escapeHTML(order.product)}</dd></div>
+      <div><dt>${t("Farmer")}</dt><dd>${escapeHTML(farmer ? farmer.name : t("Unknown"))}</dd></div>
+      <div><dt>${t("Farm")}</dt><dd>${escapeHTML(farmer ? farmer.farm : "—")}</dd></div>
+      <div><dt>${t("Quantity")}</dt><dd>${formatQuantity(order.quantity, order.unit)}</dd></div>
+      <div><dt>${t("Total price")}</dt><dd>${formatTaka(orderTotal(order))}</dd></div>
+      <div><dt>${t("Order date")}</dt><dd>${formatDate(order.date)}</dd></div>
+      <div><dt>${t("Delivery location")}</dt><dd>${escapeHTML(order.location)}</dd></div>
+      <div><dt>${t("Current status")}</dt><dd>${statusBadgeHTML(order.status)}</dd></div>
     </dl>
     <div class="track-next">
-      <p>${BUYER_STATUS_MESSAGES[order.status]}</p>
+      <p>${statusMessage(order)}</p>
     </div>`;
 
   // The same shared timeline the farmer sees (script.js)
@@ -322,68 +337,83 @@ function renderTracking() {
 
 /* ---------- B4. Product details ---------- */
 
-function openProductDetails(productId) {
-  const product = findProduct(productId);
-  if (!isAvailable(product)) {
-    showToast("Sorry, this product is no longer available.", "error");
-    renderAll();
-    return;
-  }
-  detailsProductId = productId;
+function renderProductDetails() {
+  const product = findProduct(detailsProductId);
+  if (!product) return;
   const farmer = findFarmer(product.farmerId);
 
   byId("details-body").innerHTML = `
     <div class="detail-media">${productVisualHTML(product, "tile-icon")}</div>
-    <p class="tile-category">${escapeHTML(product.category)}</p>
+    <p class="tile-category">${escapeHTML(t(product.category))}</p>
     <div class="detail-title">
       <h3>${escapeHTML(product.name)}</h3>
-      <span class="demo-tag-inline">Demo listing</span>
+      <span class="demo-tag-inline">${t("Demo listing")}</span>
     </div>
     <p class="detail-desc">${escapeHTML(product.description)}</p>
     <dl class="facts">
-      <div><dt>Farmer</dt><dd>${escapeHTML(farmer ? farmer.name : "Unknown")}</dd></div>
-      <div><dt>Farm</dt><dd>${escapeHTML(farmer ? farmer.farm : "—")}</dd></div>
-      <div><dt>Location</dt><dd>${escapeHTML(product.location)}</dd></div>
-      <div><dt>Available quantity</dt><dd>${formatQuantity(product.quantity, product.unit)}</dd></div>
-      <div><dt>Price per unit</dt><dd>${formatTaka(product.price)} / ${product.unit}</dd></div>
-      <div><dt>Harvest date</dt><dd>${formatDate(product.harvestDate)}</dd></div>
+      <div><dt>${t("Farmer")}</dt><dd>${escapeHTML(farmer ? farmer.name : t("Unknown"))}</dd></div>
+      <div><dt>${t("Farm")}</dt><dd>${escapeHTML(farmer ? farmer.farm : "—")}</dd></div>
+      <div><dt>${t("Location")}</dt><dd>${escapeHTML(product.location)}</dd></div>
+      <div><dt>${t("Available quantity")}</dt><dd>${formatQuantity(product.quantity, product.unit)}</dd></div>
+      <div><dt>${t("Price per unit")}</dt><dd>${formatTaka(product.price)} / ${unitLabel(product.unit)}</dd></div>
+      <div><dt>${t("Harvest date")}</dt><dd>${formatDate(product.harvestDate)}</dd></div>
     </dl>`;
+}
 
+function openProductDetails(productId) {
+  const product = findProduct(productId);
+  if (!isAvailable(product)) {
+    showToast(t("Sorry, this product is no longer available."), "error");
+    renderAll();
+    return;
+  }
+  detailsProductId = productId;
+  renderProductDetails();
   byId("details-dialog").showModal();
 }
 
 
 /* ---------- B5. Placing an order ---------- */
 
-function openOrderDialog(productId) {
-  const product = findProduct(productId);
-  if (!isAvailable(product)) {
-    showToast("Sorry, this product is no longer available.", "error");
-    renderAll();
-    return;
-  }
-  orderingProductId = productId;
+// Product summary, unit and "available" hint inside the order pop-up.
+function renderOrderProduct() {
+  const product = findProduct(orderingProductId);
+  if (!product) return;
   const farmer = findFarmer(product.farmerId);
 
   byId("order-product").innerHTML = `
     <span class="mini-icon">${productVisualHTML(product, "")}</span>
     <div>
       <strong>${escapeHTML(product.name)}</strong>
-      <small>👨‍🌾 ${escapeHTML(farmer ? farmer.name + " · " + farmer.farm : "Unknown farmer")}</small>
-      <small>📍 ${escapeHTML(product.location)} · ${formatTaka(product.price)} / ${product.unit}</small>
+      <small>👨‍🌾 ${escapeHTML(farmer ? farmer.name + " · " + farmer.farm : t("Unknown farmer"))}</small>
+      <small>📍 ${escapeHTML(product.location)} · ${formatTaka(product.price)} / ${unitLabel(product.unit)}</small>
     </div>`;
 
-  byId("order-unit").textContent = product.unit;
+  byId("order-unit").textContent = unitLabel(product.unit);
+  byId("order-quantity-hint").textContent = isAvailable(product)
+    ? t("Available: {quantity}", { quantity: formatQuantity(product.quantity, product.unit) })
+    : t("This product is no longer available.");
+  updateOrderTotal();
+}
+
+function openOrderDialog(productId) {
+  const product = findProduct(productId);
+  if (!isAvailable(product)) {
+    showToast(t("Sorry, this product is no longer available."), "error");
+    renderAll();
+    return;
+  }
+  orderingProductId = productId;
+
   byId("order-quantity").value = "";
   byId("order-quantity").max = product.quantity;
-  byId("order-quantity-hint").textContent = "Available: " + formatQuantity(product.quantity, product.unit);
   byId("order-location").value = state.buyer.location;
   ["order-quantity", "order-location"].forEach((id) => {
     byId(id + "-error").textContent = "";
     byId(id).setAttribute("aria-invalid", "false");
   });
   byId("order-alert").hidden = true;
-  updateOrderTotal();
+  renderOrderProduct();
 
   byId("order-dialog").showModal();
   byId("order-quantity").focus();
@@ -394,12 +424,12 @@ function openOrderDialog(productId) {
 function quantityError(product) {
   const input = byId("order-quantity");
   const text = input.value.trim();
-  if (input.validity.badInput) return "Please enter a valid number.";
-  if (text === "") return "Please enter the quantity you need.";
+  if (input.validity.badInput) return t("Please enter a valid number.");
+  if (text === "") return t("Please enter the quantity you need.");
   const quantity = Number(text);
-  if (!Number.isFinite(quantity) || quantity <= 0) return "Quantity must be a number greater than 0.";
+  if (!Number.isFinite(quantity) || quantity <= 0) return t("Quantity must be a number greater than 0.");
   if (quantity > product.quantity) {
-    return "Only " + formatQuantity(product.quantity, product.unit) + " is available. Please order less.";
+    return t("Only {quantity} is available. Please order less.", { quantity: formatQuantity(product.quantity, product.unit) });
   }
   return "";
 }
@@ -413,7 +443,7 @@ function updateOrderTotal() {
 
   byId("order-calc").textContent = valid
     ? formatTaka(product.price) + " × " + formatQuantity(quantity, product.unit)
-    : "Enter a quantity to see the total";
+    : t("Enter a quantity to see the total");
   byId("order-total").textContent = valid ? formatTaka(roundQuantity(quantity * product.price)) : "৳0";
 }
 
@@ -423,7 +453,7 @@ function handleOrderSubmit(event) {
   const product = findProduct(orderingProductId);
   if (!isAvailable(product)) {
     const alert = byId("order-alert");
-    alert.textContent = "Sorry, this product is no longer available. It may have sold out or been removed by the farmer.";
+    alert.textContent = t("Sorry, this product is no longer available. It may have sold out or been removed by the farmer.");
     alert.hidden = false;
     renderAll();
     return;
@@ -431,7 +461,7 @@ function handleOrderSubmit(event) {
 
   const qtyMessage = quantityError(product);
   const location = byId("order-location").value.trim();
-  const locationMessage = location.length < 2 ? "Please enter a delivery location." : "";
+  const locationMessage = location.length < 2 ? t("Please enter a delivery location.") : "";
 
   byId("order-quantity-error").textContent = qtyMessage;
   byId("order-quantity").setAttribute("aria-invalid", qtyMessage ? "true" : "false");
@@ -439,7 +469,7 @@ function handleOrderSubmit(event) {
   byId("order-location").setAttribute("aria-invalid", locationMessage ? "true" : "false");
 
   // Keep the "available" hint up to date (stock may have changed in another tab).
-  byId("order-quantity-hint").textContent = "Available: " + formatQuantity(product.quantity, product.unit);
+  byId("order-quantity-hint").textContent = t("Available: {quantity}", { quantity: formatQuantity(product.quantity, product.unit) });
 
   if (qtyMessage) {
     byId("order-quantity").focus();
@@ -455,31 +485,34 @@ function handleOrderSubmit(event) {
   commitChanges();
 
   byId("order-dialog").close();
-  showOrderPlaced(order);
+  lastPlacedOrderId = order.id;
+  renderOrderPlaced();
+  byId("success-dialog").showModal();
+  showToast(t("Order {id} placed.", { id: order.id }), "success");
 }
 
-function showOrderPlaced(order) {
-  lastPlacedOrderId = order.id;
+function renderOrderPlaced() {
+  const order = findOrder(lastPlacedOrderId);
+  if (!order) return;
   const farmer = findFarmer(order.farmerId);
 
-  byId("success-body").innerHTML = `
-    <p class="detail-desc">
-      Your demo order <strong>${order.id}</strong> was sent to
-      <strong>${escapeHTML(farmer ? farmer.name : "the farmer")}</strong>
-      (${escapeHTML(farmer ? farmer.farm : "")}). It now appears in the farmer's Incoming Orders.
-    </p>
-    <dl class="facts">
-      <div><dt>Product</dt><dd>${escapeHTML(order.product)}</dd></div>
-      <div><dt>Quantity</dt><dd>${formatQuantity(order.quantity, order.unit)}</dd></div>
-      <div><dt>Price per unit</dt><dd>${formatTaka(order.price)} / ${order.unit}</dd></div>
-      <div><dt>Total price</dt><dd>${formatTaka(orderTotal(order))}</dd></div>
-      <div><dt>Deliver to</dt><dd>${escapeHTML(order.location)}</dd></div>
-      <div><dt>Status</dt><dd>${statusBadgeHTML(order.status)}</dd></div>
-    </dl>
-    <p class="field-hint" style="margin-top: 1rem;">Demo only: no payment was taken.</p>`;
+  const intro = t("Your demo order {id} was sent to {farmer} ({farm}). It now appears in the farmer's Incoming Orders.", {
+    id: `<strong>${order.id}</strong>`,
+    farmer: `<strong>${escapeHTML(farmer ? farmer.name : t("the farmer"))}</strong>`,
+    farm: escapeHTML(farmer ? farmer.farm : "")
+  });
 
-  byId("success-dialog").showModal();
-  showToast("Order " + order.id + " placed.", "success");
+  byId("success-body").innerHTML = `
+    <p class="detail-desc">${intro}</p>
+    <dl class="facts">
+      <div><dt>${t("Product")}</dt><dd>${escapeHTML(order.product)}</dd></div>
+      <div><dt>${t("Quantity")}</dt><dd>${formatQuantity(order.quantity, order.unit)}</dd></div>
+      <div><dt>${t("Price per unit")}</dt><dd>${formatTaka(order.price)} / ${unitLabel(order.unit)}</dd></div>
+      <div><dt>${t("Total price")}</dt><dd>${formatTaka(orderTotal(order))}</dd></div>
+      <div><dt>${t("Deliver to")}</dt><dd>${escapeHTML(order.location)}</dd></div>
+      <div><dt>${t("Status")}</dt><dd>${statusBadgeHTML(order.status)}</dd></div>
+    </dl>
+    <p class="field-hint" style="margin-top: 1rem;">${t("Demo only: no payment was taken.")}</p>`;
 }
 
 function trackOrder(orderId) {
@@ -492,9 +525,7 @@ function trackOrder(orderId) {
 /* ---------- B6. Connecting buttons to actions ---------- */
 
 function initBuyerDashboard() {
-  byId("today-date").textContent = new Date().toLocaleDateString("en-GB", {
-    weekday: "long", day: "numeric", month: "long", year: "numeric"
-  });
+  byId("today-date").textContent = formatToday();
 
   // Navigation, sidebar, dialogs and "Reset demo data" (shared, in script.js)
   initDashboardShell({
@@ -511,13 +542,17 @@ function initBuyerDashboard() {
   window.onSharedDataChange = () => {
     renderAll();
     // If the order pop-up is open, refresh its "available" hint.
-    const product = findProduct(orderingProductId);
-    if (byId("order-dialog").open && product) {
-      byId("order-quantity-hint").textContent = isAvailable(product)
-        ? "Available: " + formatQuantity(product.quantity, product.unit)
-        : "This product is no longer available.";
-    }
+    if (byId("order-dialog").open) renderOrderProduct();
   };
+
+  // EN | BN switch: redraw everything made by JavaScript, including open pop-ups.
+  document.addEventListener("languagechange", () => {
+    byId("today-date").textContent = formatToday();
+    renderAll();
+    if (byId("details-dialog").open) renderProductDetails();
+    if (byId("order-dialog").open) renderOrderProduct();
+    if (byId("success-dialog").open) renderOrderPlaced();
+  });
 
   // One click listener for every data-action button in the main area.
   byId("main").addEventListener("click", (event) => {

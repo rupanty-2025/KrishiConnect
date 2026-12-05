@@ -2,9 +2,9 @@
    KrishiConnect — Shared page helpers (js/script.js)
    ---------------------------------------------------------
    Used by every page:
-     index.html  → loads this file only
-     farmer.html → data.js, then this file, then farmer.js
-     buyer.html  → data.js, then this file, then buyer.js
+     index.html  → i18n.js, then this file, then ai-demo.js
+     farmer.html → data.js, i18n.js, this file, ai-demo.js, farmer.js
+     buyer.html  → data.js, i18n.js, this file, then buyer.js
 
    PART A: General helpers (toast messages, safe HTML, images)
    PART B: Formatting and shared display pieces
@@ -96,14 +96,26 @@ function formatTaka(amount) {
   return "৳" + formatNumber(amount);
 }
 
+// The unit word in the chosen language ("kg" or "কেজি").
+function unitLabel(unit) {
+  return t(unit);
+}
+
 function formatQuantity(quantity, unit) {
-  return formatNumber(quantity) + " " + unit;
+  return formatNumber(quantity) + " " + unitLabel(unit);
 }
 
 function formatDate(isoDate) {
   if (!isoDate) return "—";
-  return new Date(isoDate + "T00:00:00").toLocaleDateString("en-GB", {
+  return new Date(isoDate + "T00:00:00").toLocaleDateString(dateLocale(), {
     day: "numeric", month: "short", year: "numeric"
+  });
+}
+
+// Today's date written out in full, e.g. "Saturday, 5 December 2026".
+function formatToday() {
+  return new Date().toLocaleDateString(dateLocale(), {
+    weekday: "long", day: "numeric", month: "long", year: "numeric"
   });
 }
 
@@ -120,7 +132,13 @@ const NAME_ICONS = [
   ["cauliflower", "🥦"], ["broccoli", "🥦"], ["cabbage", "🥬"], ["spinach", "🥬"],
   ["mango", "🥭"], ["banana", "🍌"], ["guava", "🍐"], ["pineapple", "🍍"],
   ["watermelon", "🍉"], ["lemon", "🍋"], ["apple", "🍎"], ["coconut", "🥥"],
-  ["rice", "🌾"], ["wheat", "🌾"], ["lentil", "🫘"], ["dal", "🫘"]
+  ["rice", "🌾"], ["wheat", "🌾"], ["lentil", "🫘"], ["dal", "🫘"],
+  // Bangla names (rice comes before "আম" so that "আমন চাল" is not read as mango)
+  ["চাল", "🌾"], ["ধান", "🌾"], ["গম", "🌾"], ["ডাল", "🫘"], ["মসুর", "🫘"],
+  ["টমেটো", "🍅"], ["আলু", "🥔"], ["বেগুন", "🍆"], ["মরিচ", "🌶️"], ["পেঁয়াজ", "🧅"],
+  ["রসুন", "🧄"], ["গাজর", "🥕"], ["শসা", "🥒"], ["ভুট্টা", "🌽"], ["ফুলকপি", "🥦"],
+  ["বাঁধাকপি", "🥬"], ["শাক", "🥬"], ["আম", "🥭"], ["কলা", "🍌"], ["পেয়ারা", "🍐"],
+  ["আনারস", "🍍"], ["তরমুজ", "🍉"], ["লেবু", "🍋"], ["নারকেল", "🥥"]
 ];
 
 const CATEGORY_ICONS = {
@@ -146,7 +164,7 @@ function productVisualHTML(product, iconClass) {
 
 function statusBadgeHTML(status) {
   const cssClass = "status-" + status.toLowerCase().replace(/\s+/g, "-");
-  return `<span class="status-badge ${cssClass}">${escapeHTML(status)}</span>`;
+  return `<span class="status-badge ${cssClass}">${escapeHTML(t(status))}</span>`;
 }
 
 // The order tracking timeline. Farmer AND buyer dashboards both use this
@@ -156,8 +174,8 @@ function trackingTimelineHTML(order) {
     return `
       <div class="empty-state">
         <div class="empty-icon" aria-hidden="true">✕</div>
-        <h3>This order was rejected</h3>
-        <p>Rejected orders are not delivered, so there is nothing to track.</p>
+        <h3>${t("This order was rejected")}</h3>
+        <p>${t("Rejected orders are not delivered, so there is nothing to track.")}</p>
       </div>`;
   }
 
@@ -171,7 +189,7 @@ function trackingTimelineHTML(order) {
     if (stepNumber < reached || isDelivered) stepState = "complete";
     else if (stepNumber === reached) stepState = "current";
 
-    const label = { complete: "Completed", current: "Current stage", upcoming: "Upcoming" }[stepState];
+    const label = t({ complete: "Completed", current: "Current stage", upcoming: "Upcoming" }[stepState]);
     const dot = stepState === "complete" ? "✓" : stepNumber;
 
     return `
@@ -179,18 +197,18 @@ function trackingTimelineHTML(order) {
         <span class="step-dot" aria-hidden="true">${dot}</span>
         <div class="step-text">
           <p class="step-state">${label}</p>
-          <h3>${step.title}</h3>
-          <p>${step.text}</p>
+          <h3>${t(step.title)}</h3>
+          <p>${t(step.text)}</p>
         </div>
       </li>`;
   }).join("");
 
   return `
     <p class="progress-label">
-      <span>Progress for ${order.id}</span>
-      <span>Stage ${reached} of ${TRACKING_STEPS.length}</span>
+      <span>${t("Progress for {id}", { id: order.id })}</span>
+      <span>${t("Stage {n} of {total}", { n: reached, total: TRACKING_STEPS.length })}</span>
     </p>
-    <div class="progress" role="progressbar" aria-label="Order progress"
+    <div class="progress" role="progressbar" aria-label="${t("Order progress")}"
          aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(percent)}">
       <div class="progress-bar" style="width: ${percent}%"></div>
     </div>
@@ -231,9 +249,7 @@ function showSection(moveFocus) {
     }
   });
 
-  const title = dashboardOptions.titleFor ? dashboardOptions.titleFor(name) : dashboardOptions.titles[name];
-  byId("page-title").textContent = title;
-  document.title = title + " | KrishiConnect " + dashboardOptions.pageLabel;
+  updatePageTitle(name);
 
   closeSidebar();
   window.scrollTo(0, 0);
@@ -243,6 +259,14 @@ function showSection(moveFocus) {
     const heading = document.querySelector("#section-" + name + " h2");
     if (heading) heading.focus({ preventScroll: true });
   }
+}
+
+// Page heading and browser tab title, in the chosen language.
+function updatePageTitle(name) {
+  const english = dashboardOptions.titleFor ? dashboardOptions.titleFor(name) : dashboardOptions.titles[name];
+  const title = t(english);
+  byId("page-title").textContent = title;
+  document.title = title + " | KrishiConnect " + t(dashboardOptions.pageLabel);
 }
 
 function goToSection(name) {
@@ -279,7 +303,7 @@ function askConfirm(options, onConfirm) {
 // Call this after ANY change to products, orders or profiles.
 function commitChanges() {
   if (!saveState()) {
-    showToast("This change could not be kept for the session (browser storage is full). Try a smaller image.", "error");
+    showToast(t("This change could not be kept for the session (browser storage is full). Try a smaller image."), "error");
   }
   if (typeof window.onSharedDataChange === "function") window.onSharedDataChange();
 }
@@ -289,6 +313,9 @@ function initDashboardShell(options) {
 
   // Section navigation
   window.addEventListener("hashchange", () => showSection(true));
+
+  // EN | BN switch: update the page heading (the page redraws its own lists).
+  document.addEventListener("languagechange", () => updatePageTitle(currentSectionName()));
 
   // "Skip to main content" moves focus without changing the URL hash
   // (changing it would switch the dashboard section).
@@ -330,14 +357,14 @@ function initDashboardShell(options) {
   // "Reset demo data" puts every product and order back to the start.
   byId("reset-demo-btn").addEventListener("click", () => {
     askConfirm({
-      title: "Reset demo data?",
-      message: "All products and orders on both the farmer and buyer dashboards will go back to the original demo data.",
-      confirmLabel: "Reset Demo Data"
+      title: t("Reset demo data?"),
+      message: t("All products and orders on both the farmer and buyer dashboards will go back to the original demo data."),
+      confirmLabel: t("Reset Demo Data")
     }, () => {
       resetDemoData();
       if (options.onReset) options.onReset();
       if (typeof window.onSharedDataChange === "function") window.onSharedDataChange();
-      showToast("Demo data reset.", "success");
+      showToast(t("Demo data reset."), "success");
     });
   });
 }

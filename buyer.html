@@ -7,36 +7,38 @@
   <title>Buyer Dashboard | KrishiConnect</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Poppins and Inter for English; Hind Siliguri for Bangla text (and the ৳ sign) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="dashboard-page" data-page="buyer">
+  <!-- Text marked with data-i18n is translated by js/i18n.js when BN is chosen -->
 
-  <a href="#main" class="skip-link" id="skip-link">Skip to main content</a>
+  <a href="#main" class="skip-link" id="skip-link" data-i18n>Skip to main content</a>
 
   <div class="dashboard">
 
     <!-- ==================== SIDEBAR ==================== -->
-    <aside class="sidebar" id="sidebar" aria-label="Dashboard menu">
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard menu" data-i18n-aria>
       <div class="sidebar-top">
         <a href="index.html" class="logo">
           <span class="logo-icon" aria-hidden="true">🌾</span>
           Krishi<span class="logo-accent">Connect</span>
         </a>
-        <button type="button" class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close menu">×</button>
+        <button type="button" class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close menu" data-i18n-aria>×</button>
       </div>
 
-      <nav aria-label="Buyer dashboard">
+      <nav aria-label="Buyer dashboard" data-i18n-aria>
         <ul class="side-nav">
-          <li><a href="#dashboard" data-nav="dashboard"><span class="nav-icon" aria-hidden="true">🏠</span> Dashboard</a></li>
-          <li><a href="#marketplace" data-nav="marketplace"><span class="nav-icon" aria-hidden="true">🛒</span> Marketplace</a></li>
+          <li><a href="#dashboard" data-nav="dashboard"><span class="nav-icon" aria-hidden="true">🏠</span> <span data-i18n>Dashboard</span></a></li>
+          <li><a href="#marketplace" data-nav="marketplace"><span class="nav-icon" aria-hidden="true">🛒</span> <span data-i18n>Marketplace</span></a></li>
           <li>
             <a href="#orders" data-nav="orders">
-              <span class="nav-icon" aria-hidden="true">🧾</span> My Orders
-              <span class="nav-badge" id="nav-active-badge" title="Orders in progress"></span>
+              <span class="nav-icon" aria-hidden="true">🧾</span> <span data-i18n>My Orders</span>
+              <span class="nav-badge" id="nav-active-badge" title="Orders in progress" data-i18n-title></span>
             </a>
           </li>
-          <li><a href="#tracking" data-nav="tracking"><span class="nav-icon" aria-hidden="true">🚚</span> Order Tracking</a></li>
+          <li><a href="#tracking" data-nav="tracking"><span class="nav-icon" aria-hidden="true">🚚</span> <span data-i18n>Order Tracking</span></a></li>
         </ul>
       </nav>
 
@@ -49,11 +51,11 @@
       </div>
 
       <div class="side-demo">
-        <a href="farmer.html" class="side-switch">👨‍🌾 Switch to Farmer view</a>
-        <button type="button" class="side-reset" id="reset-demo-btn">↺ Reset demo data</button>
+        <a href="farmer.html" class="side-switch"><span aria-hidden="true">👨‍🌾</span> <span data-i18n>Switch to Farmer view</span></a>
+        <button type="button" class="side-reset" id="reset-demo-btn"><span aria-hidden="true">↺</span> <span data-i18n>Reset demo data</span></button>
       </div>
 
-      <a href="index.html" class="side-back"><span aria-hidden="true">←</span> Back to Home</a>
+      <a href="index.html" class="side-back"><span aria-hidden="true">←</span> <span data-i18n>Back to Home</span></a>
     </aside>
 
     <!-- Dark overlay behind the sidebar on mobile; clicking it closes the menu -->
@@ -62,26 +64,30 @@
     <!-- ==================== MAIN AREA ==================== -->
     <div class="dash-main">
       <header class="topbar">
-        <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu">☰</button>
+        <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu" data-i18n-aria>☰</button>
         <div>
-          <p class="topbar-eyebrow">Buyer Dashboard</p>
+          <p class="topbar-eyebrow" data-i18n>Buyer Dashboard</p>
           <h1 id="page-title">Dashboard</h1>
         </div>
-        <span class="demo-pill">Demo mode</span>
+        <span class="demo-pill" data-i18n>Demo mode</span>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria>
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="bn" aria-pressed="false">BN</button>
+        </div>
       </header>
 
       <main class="dash-content" id="main" tabindex="-1">
         <p class="demo-banner" role="note">
-          <strong>Prototype:</strong> all farmers, buyers, products and orders are fictional demo data.
+          <strong data-i18n>Prototype:</strong> <span data-i18n>all farmers, buyers, products and orders are fictional demo data.
           Orders are demonstrations only: no payment is taken and no real delivery is arranged.
-          Changes are shared with the Farmer view in this browser tab and are cleared when you close the tab.
+          Changes are shared with the Farmer view in this browser tab and are cleared when you close the tab.</span>
         </p>
 
         <!-- ========== SECTION: DASHBOARD OVERVIEW ========== -->
         <section class="dash-section" id="section-dashboard" aria-labelledby="dashboard-heading">
           <div class="welcome">
-            <h2 id="dashboard-heading" tabindex="-1">Welcome, <span data-buyer="name">FreshMart Grocery</span> 👋</h2>
-            <p><span id="today-date"></span> · Source fresh produce directly from farmers.</p>
+            <h2 id="dashboard-heading" tabindex="-1"><span data-i18n>Welcome,</span> <span data-buyer="name">FreshMart Grocery</span> 👋</h2>
+            <p><span id="today-date"></span> · <span data-i18n>Source fresh produce directly from farmers.</span></p>
           </div>
 
           <div class="overview-top">
@@ -89,12 +95,12 @@
             <article class="panel profile-card">
               <span class="avatar avatar-lg" data-buyer-initials aria-hidden="true">FG</span>
               <div class="profile-info">
-                <span class="demo-tag-inline">Demo profile</span>
+                <span class="demo-tag-inline" data-i18n>Demo profile</span>
                 <h3 data-buyer="name">FreshMart Grocery</h3>
                 <dl class="profile-facts">
-                  <div><dt>Business</dt><dd data-buyer="type">Grocery shop</dd></div>
-                  <div><dt>Location</dt><dd data-buyer="location">Bogura, Bangladesh</dd></div>
-                  <div><dt>Role</dt><dd>Buyer</dd></div>
+                  <div><dt data-i18n>Business</dt><dd data-buyer="type">Grocery shop</dd></div>
+                  <div><dt data-i18n>Location</dt><dd data-buyer="location">Bogura, Bangladesh</dd></div>
+                  <div><dt data-i18n>Role</dt><dd data-i18n>Buyer</dd></div>
                 </dl>
               </div>
             </article>
@@ -103,17 +109,17 @@
             <div class="quick-actions">
               <a href="#marketplace" class="quick-action">
                 <span class="qa-icon" aria-hidden="true">🛒</span>
-                <span><strong>Browse Marketplace</strong><small id="qa-market-note">Fresh produce from farmers</small></span>
+                <span><strong data-i18n>Browse Marketplace</strong><small id="qa-market-note">Fresh produce from farmers</small></span>
                 <span class="qa-arrow" aria-hidden="true">→</span>
               </a>
               <a href="#orders" class="quick-action">
                 <span class="qa-icon" aria-hidden="true">🧾</span>
-                <span><strong>My Orders</strong><small id="qa-orders-note">See every order you placed</small></span>
+                <span><strong data-i18n>My Orders</strong><small id="qa-orders-note">See every order you placed</small></span>
                 <span class="qa-arrow" aria-hidden="true">→</span>
               </a>
               <a href="#tracking" class="quick-action">
                 <span class="qa-icon" aria-hidden="true">🚚</span>
-                <span><strong>Order Tracking</strong><small>Follow each order to delivery</small></span>
+                <span><strong data-i18n>Order Tracking</strong><small data-i18n>Follow each order to delivery</small></span>
                 <span class="qa-arrow" aria-hidden="true">→</span>
               </a>
             </div>
@@ -122,39 +128,39 @@
           <!-- Summary numbers (calculated from the shared demo data) -->
           <div class="stats-grid">
             <article class="panel stat-card">
-              <p class="stat-label"><span aria-hidden="true">🛒</span> Products Available</p>
+              <p class="stat-label"><span aria-hidden="true">🛒</span> <span data-i18n>Products Available</span></p>
               <p class="stat-value" id="stat-available">0</p>
               <p class="stat-note" id="stat-available-note"></p>
             </article>
             <article class="panel stat-card">
-              <p class="stat-label"><span aria-hidden="true">⏳</span> Active Orders</p>
+              <p class="stat-label"><span aria-hidden="true">⏳</span> <span data-i18n>Active Orders</span></p>
               <p class="stat-value" id="stat-active">0</p>
               <p class="stat-note" id="stat-active-note"></p>
             </article>
             <article class="panel stat-card">
-              <p class="stat-label"><span aria-hidden="true">✅</span> Delivered Orders</p>
+              <p class="stat-label"><span aria-hidden="true">✅</span> <span data-i18n>Delivered Orders</span></p>
               <p class="stat-value" id="stat-delivered">0</p>
-              <p class="stat-note">Received from farmers</p>
+              <p class="stat-note" data-i18n>Received from farmers</p>
             </article>
             <article class="panel stat-card">
-              <p class="stat-label"><span aria-hidden="true">💳</span> Total Order Value</p>
+              <p class="stat-label"><span aria-hidden="true">💳</span> <span data-i18n>Total Order Value</span></p>
               <p class="stat-value" id="stat-value">৳0</p>
-              <p class="stat-note">Demo orders · no payment taken</p>
+              <p class="stat-note" data-i18n>Demo orders · no payment taken</p>
             </article>
           </div>
 
           <div class="overview-lists">
             <article class="panel">
               <div class="panel-head">
-                <h3>Fresh in the Marketplace</h3>
-                <a href="#marketplace" class="link-btn">View all</a>
+                <h3 data-i18n>Fresh in the Marketplace</h3>
+                <a href="#marketplace" class="link-btn" data-i18n>View all</a>
               </div>
               <ul class="mini-list" id="recent-products"></ul>
             </article>
             <article class="panel">
               <div class="panel-head">
-                <h3>Recent Orders</h3>
-                <a href="#orders" class="link-btn">View all</a>
+                <h3 data-i18n>Recent Orders</h3>
+                <a href="#orders" class="link-btn" data-i18n>View all</a>
               </div>
               <ul class="mini-list" id="recent-orders"></ul>
             </article>
@@ -165,22 +171,22 @@
         <section class="dash-section" id="section-marketplace" aria-labelledby="marketplace-heading" hidden>
           <div class="section-head">
             <div>
-              <h2 id="marketplace-heading" tabindex="-1">Marketplace</h2>
-              <p>Produce listed directly by farmers. Prices are set by each farmer, in BDT.</p>
+              <h2 id="marketplace-heading" tabindex="-1" data-i18n>Marketplace</h2>
+              <p data-i18n>Produce listed directly by farmers. Prices are set by each farmer, in BDT.</p>
             </div>
-            <span class="demo-tag-inline">Demo listings</span>
+            <span class="demo-tag-inline" data-i18n>Demo listings</span>
           </div>
 
           <div class="toolbar">
-            <label for="market-search" class="visually-hidden">Search the marketplace</label>
-            <input type="search" id="market-search" class="input search" placeholder="Search by product, farmer or location…">
-            <label for="market-filter" class="visually-hidden">Filter by category</label>
+            <label for="market-search" class="visually-hidden" data-i18n>Search the marketplace</label>
+            <input type="search" id="market-search" class="input search" placeholder="Search by product, farmer or location…" data-i18n-placeholder>
+            <label for="market-filter" class="visually-hidden" data-i18n>Filter by category</label>
             <select id="market-filter" class="input">
-              <option value="All">All categories</option>
-              <option>Vegetables</option>
-              <option>Fruits</option>
-              <option>Grains</option>
-              <option>Other Agricultural Products</option>
+              <option value="All" data-i18n>All categories</option>
+              <option value="Vegetables" data-i18n>Vegetables</option>
+              <option value="Fruits" data-i18n>Fruits</option>
+              <option value="Grains" data-i18n>Grains</option>
+              <option value="Other Agricultural Products" data-i18n>Other Agricultural Products</option>
             </select>
             <p class="result-count" id="market-count" aria-live="polite"></p>
           </div>
@@ -193,18 +199,18 @@
         <section class="dash-section" id="section-orders" aria-labelledby="orders-heading" hidden>
           <div class="section-head">
             <div>
-              <h2 id="orders-heading" tabindex="-1">My Orders</h2>
-              <p>Every order you placed. The status changes when the farmer updates it.</p>
+              <h2 id="orders-heading" tabindex="-1" data-i18n>My Orders</h2>
+              <p data-i18n>Every order you placed. The status changes when the farmer updates it.</p>
             </div>
-            <a href="#marketplace" class="btn btn-primary btn-sm">+ New Order</a>
+            <a href="#marketplace" class="btn btn-primary btn-sm" data-i18n>+ New Order</a>
           </div>
 
           <div class="toolbar">
-            <label for="order-search" class="visually-hidden">Search orders</label>
-            <input type="search" id="order-search" class="input search" placeholder="Search by order ID, product or farmer…">
+            <label for="order-search" class="visually-hidden" data-i18n>Search orders</label>
+            <input type="search" id="order-search" class="input search" placeholder="Search by order ID, product or farmer…" data-i18n-placeholder>
             <p class="result-count" id="order-count" aria-live="polite"></p>
           </div>
-          <div class="chip-group" id="order-filters" role="group" aria-label="Filter orders by status"></div>
+          <div class="chip-group" id="order-filters" role="group" aria-label="Filter orders by status" data-i18n-aria></div>
 
           <div class="order-list" id="order-list"></div>
           <div class="empty-state" id="orders-empty" hidden></div>
@@ -214,15 +220,15 @@
         <section class="dash-section" id="section-tracking" aria-labelledby="tracking-heading" hidden>
           <div class="section-head">
             <div>
-              <h2 id="tracking-heading" tabindex="-1">Order Tracking</h2>
-              <p>Choose one of your orders to see how far it has progressed.</p>
+              <h2 id="tracking-heading" tabindex="-1" data-i18n>Order Tracking</h2>
+              <p data-i18n>Choose one of your orders to see how far it has progressed.</p>
             </div>
           </div>
 
           <div class="tracking-layout">
             <article class="panel">
               <div class="track-picker">
-                <label for="track-select">Choose an order</label>
+                <label for="track-select" data-i18n>Choose an order</label>
                 <select id="track-select" class="input"></select>
               </div>
               <div id="track-summary"></div>
@@ -230,13 +236,61 @@
 
             <article class="panel">
               <div id="track-timeline" aria-live="polite"></div>
-              <p class="track-notice" role="note">
+              <p class="track-notice" role="note" data-i18n>
                 Demo tracking: Order progress is simulated and does not represent live GPS or real delivery updates.
               </p>
             </article>
           </div>
         </section>
       </main>
+
+      <!-- ==================== FOOTER (same on every page) ==================== -->
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div class="footer-brand">
+            <a href="index.html#home" class="logo logo-light">
+              <span class="logo-icon" aria-hidden="true">🌾</span>
+              Krishi<span class="logo-accent">Connect</span>
+            </a>
+            <p data-i18n>Connecting Bangladeshi farmers directly with the businesses that buy their produce.</p>
+          </div>
+
+          <nav class="footer-col" aria-label="Footer navigation" data-i18n-aria>
+            <h3 data-i18n>Explore</h3>
+            <ul>
+              <li><a href="index.html#home" data-i18n>Home</a></li>
+              <li><a href="buyer.html#marketplace" data-i18n>Marketplace</a></li>
+              <li><a href="farmer.html" data-i18n>For Farmers</a></li>
+              <li><a href="index.html#about" data-i18n>About</a></li>
+            </ul>
+          </nav>
+
+          <div class="footer-col">
+            <h3 data-i18n>Get Started</h3>
+            <ul>
+              <li><a href="index.html#roles" data-i18n>Choose Your Role</a></li>
+              <li><a href="farmer.html" data-i18n>Farmer Dashboard</a></li>
+              <li><a href="buyer.html" data-i18n>Buyer Dashboard</a></li>
+              <li><a href="index.html#how-it-works" data-i18n>How It Works</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 data-i18n>Team</h3>
+            <ul class="footer-team">
+              <li><strong>Team UNITED_NARI_S</strong></li>
+              <li data-i18n>Department of Computer Science and Engineering</li>
+              <li data-i18n>University of Dhaka</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="container">
+            <p data-i18n>© 2026 KrishiConnect. Prototype for demonstration purposes.</p>
+          </div>
+        </div>
+      </footer>
     </div>
   </div>
 
@@ -245,13 +299,13 @@
   <!-- Product details -->
   <dialog class="modal" id="details-dialog" aria-labelledby="details-title">
     <div class="modal-head">
-      <h2 id="details-title">Product Details</h2>
-      <button type="button" class="icon-btn" data-close-dialog aria-label="Close">×</button>
+      <h2 id="details-title" data-i18n>Product Details</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close" data-i18n-aria>×</button>
     </div>
     <div class="modal-body" id="details-body"></div>
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog>Close</button>
-      <button type="button" class="btn btn-primary btn-sm" id="details-order-btn">Order This Product</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog data-i18n>Close</button>
+      <button type="button" class="btn btn-primary btn-sm" id="details-order-btn" data-i18n>Order This Product</button>
     </div>
   </dialog>
 
@@ -259,22 +313,22 @@
   <dialog class="modal" id="order-dialog" aria-labelledby="order-title">
     <form id="order-form" novalidate>
       <div class="modal-head">
-        <h2 id="order-title">Place a Demo Order</h2>
-        <button type="button" class="icon-btn" data-close-dialog aria-label="Close">×</button>
+        <h2 id="order-title" data-i18n>Place a Demo Order</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Close" data-i18n-aria>×</button>
       </div>
       <div class="modal-body">
         <div class="form-alert alert-error" id="order-alert" role="alert" hidden></div>
         <div class="order-product" id="order-product"></div>
 
         <div class="form-field">
-          <label for="order-quantity">Quantity (<span id="order-unit">kg</span>) <span class="required">*</span></label>
-          <input type="number" id="order-quantity" min="0" step="any" placeholder="How much do you need?" aria-describedby="order-quantity-hint order-quantity-error">
+          <label for="order-quantity"><span data-i18n>Quantity</span> (<span id="order-unit">kg</span>) <span class="required">*</span></label>
+          <input type="number" id="order-quantity" min="0" step="any" placeholder="How much do you need?" data-i18n-placeholder aria-describedby="order-quantity-hint order-quantity-error">
           <p class="field-hint" id="order-quantity-hint"></p>
           <p class="field-error" id="order-quantity-error"></p>
         </div>
 
         <div class="form-field">
-          <label for="order-location">Delivery location <span class="required">*</span></label>
+          <label for="order-location"><span data-i18n>Delivery location</span> <span class="required">*</span></label>
           <input type="text" id="order-location" maxlength="80" aria-describedby="order-location-error">
           <p class="field-error" id="order-location-error"></p>
         </div>
@@ -283,11 +337,11 @@
           <span id="order-calc">Enter a quantity to see the total</span>
           <strong id="order-total">৳0</strong>
         </div>
-        <p class="field-hint">Demo order: no payment is taken. The farmer will see this order and can accept or reject it.</p>
+        <p class="field-hint" data-i18n>Demo order: no payment is taken. The farmer will see this order and can accept or reject it.</p>
       </div>
       <div class="modal-foot">
-        <button type="button" class="btn btn-ghost btn-sm" data-close-dialog>Cancel</button>
-        <button type="submit" class="btn btn-primary btn-sm">Place Demo Order</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-dialog data-i18n>Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm" data-i18n>Place Demo Order</button>
       </div>
     </form>
   </dialog>
@@ -295,27 +349,27 @@
   <!-- Order placed confirmation -->
   <dialog class="modal" id="success-dialog" aria-labelledby="success-title">
     <div class="modal-head">
-      <h2 id="success-title">✓ Order Placed</h2>
-      <button type="button" class="icon-btn" data-close-dialog aria-label="Close">×</button>
+      <h2 id="success-title" data-i18n>✓ Order Placed</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close" data-i18n-aria>×</button>
     </div>
     <div class="modal-body" id="success-body"></div>
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog>Continue Shopping</button>
-      <button type="button" class="btn btn-primary btn-sm" id="success-track-btn">Track This Order</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog data-i18n>Continue Shopping</button>
+      <button type="button" class="btn btn-primary btn-sm" id="success-track-btn" data-i18n>Track This Order</button>
     </div>
   </dialog>
 
-  <!-- "Are you sure?" confirmation (used by Reset demo data) -->
+  <!-- "Are you sure?" confirmation (texts are set by JavaScript) -->
   <dialog class="modal" id="confirm-dialog" aria-labelledby="confirm-title">
     <div class="modal-head">
       <h2 id="confirm-title">Are you sure?</h2>
-      <button type="button" class="icon-btn" data-close-dialog aria-label="Close">×</button>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close" data-i18n-aria>×</button>
     </div>
     <div class="modal-body">
       <p id="confirm-message"></p>
     </div>
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog>Cancel</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog data-i18n>Cancel</button>
       <button type="button" class="btn btn-danger btn-sm" id="confirm-ok-btn">Confirm</button>
     </div>
   </dialog>
@@ -323,8 +377,9 @@
   <!-- Small pop-up message for feedback after actions -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Order matters: shared data, then shared helpers, then this page's code -->
+  <!-- Order matters: shared data, language, shared helpers, then this page's code -->
   <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/script.js"></script>
   <script src="js/buyer.js"></script>
 </body>

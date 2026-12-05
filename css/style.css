@@ -16,6 +16,7 @@
    13. Farmer dashboard (farmer.html)
    14. Farmer dashboard — responsive
    15. Buyer dashboard and shared demo controls
+   16. EN | BN switch, Round 2 previews and team footer
    ========================================================= */
 
 
@@ -40,8 +41,8 @@
   --amber:     #f9a825;
 
   /* Typography */
-  --font-heading: "Poppins", system-ui, sans-serif;
-  --font-body:    "Inter", system-ui, sans-serif;
+  --font-heading: "Poppins", "Hind Siliguri", system-ui, sans-serif;
+  --font-body:    "Inter", "Hind Siliguri", system-ui, sans-serif;
 
   /* Shape & spacing */
   --radius:       14px;
@@ -2476,4 +2477,420 @@ address {
   font-family: var(--font-heading);
   font-size: 1.35rem;
   color: var(--green-900);
+}
+
+
+/* ---------- 16. EN | BN switch, Round 2 previews and team footer ---------- */
+
+/* Bangla text: taller lines (the script has marks above and below letters)
+   and no extra letter spacing, which breaks joined Bangla letters. */
+html[lang="bn"] body {
+  line-height: 1.75;
+}
+
+html[lang="bn"] h1,
+html[lang="bn"] h2,
+html[lang="bn"] h3 {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+html[lang="bn"] .eyebrow,
+html[lang="bn"] .topbar-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* EN | BN segmented switch */
+.lang-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 3px;
+  border: 1px solid var(--gray-300);
+  border-radius: 999px;
+  background-color: var(--white);
+}
+
+.lang-switch button {
+  min-width: 2.4rem;
+  padding: 0.3rem 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gray-600);
+  font: 600 0.8rem/1 var(--font-body);
+  cursor: pointer;
+}
+
+.lang-switch button:hover {
+  color: var(--green-700);
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background-color: var(--green-700);
+  color: var(--white);
+}
+
+.lang-switch button:focus-visible {
+  outline: 2px solid var(--green-700);
+  outline-offset: 2px;
+}
+
+/* In the dashboard top bar the switch sits right after "Demo mode" */
+.topbar .lang-switch {
+  margin-left: 0.25rem;
+}
+
+/* Round 2 section on the landing page */
+.round2 {
+  background-color: var(--green-50);
+}
+
+.round2-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* A Round 2 preview card (landing page and farmer form) */
+.ai-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.5rem;
+  border: 1px dashed #81c784;
+  border-radius: var(--radius);
+  background-color: var(--white);
+}
+
+.ai-panel-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ai-panel h3 {
+  font-size: 1.1rem;
+  color: var(--green-900);
+}
+
+.r2-badge {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid #c4b5fd;
+  border-radius: 999px;
+  background-color: #f5f3ff;
+  color: #5b21b6;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ai-desc {
+  color: var(--gray-600);
+}
+
+.ai-note {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--gray-100);
+  color: #8a5a00;
+  font-size: 0.8rem;
+}
+
+.ai-panel .form-field {
+  margin: 0;
+}
+
+/* Inside the Add Produce form */
+.ai-voice {
+  margin-bottom: 1.5rem;
+}
+
+.ai-advisor {
+  padding: 1.25rem;
+  background-color: var(--green-50);
+}
+
+.advisor-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.advisor-pick {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.advisor-pick label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Reference price and suggested range */
+.advice-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.advice-figures > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #c8e6c9;
+  border-radius: var(--radius-small);
+  background-color: var(--white);
+}
+
+.advice-figures span,
+.advice-figures small {
+  color: var(--gray-600);
+  font-size: 0.8rem;
+}
+
+.advice-figures strong {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--green-900);
+}
+
+.advice-empty {
+  color: var(--gray-600);
+  font-size: 0.9rem;
+}
+
+/* The gentle hint under the figures */
+.advice-hint {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-small);
+  font-size: 0.88rem;
+}
+
+.advice-good { background-color: var(--green-100); color: var(--green-900); }
+.advice-near { background-color: #fffbeb; color: #8a5a00; }
+.advice-low,
+.advice-high { background-color: #fff4e5; color: #9a3412; }
+.advice-none { background-color: var(--gray-100); color: var(--gray-600); }
+
+/* Voice-to-Listing */
+.voice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--green-700);
+  color: var(--white);
+  font: 600 0.95rem/1.2 var(--font-body);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.mic-btn:hover {
+  background-color: var(--green-900);
+}
+
+.mic-btn:focus-visible {
+  outline: 3px solid #81c784;
+  outline-offset: 2px;
+}
+
+.mic-btn:disabled {
+  cursor: progress;
+}
+
+.mic-btn.is-listening {
+  background-color: #c62828;
+  animation: mic-pulse 1.2s ease-out infinite;
+}
+
+.mic-icon {
+  font-size: 1.15rem;
+}
+
+@keyframes mic-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.45); }
+  100% { box-shadow: 0 0 0 14px rgba(198, 40, 40, 0); }
+}
+
+.listening {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #c62828;
+  font-weight: 600;
+}
+
+.bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+}
+
+.bars i {
+  display: block;
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background-color: #c62828;
+  animation: bar-bounce 0.9s ease-in-out infinite;
+}
+
+.bars i:nth-child(2) { animation-delay: 0.15s; }
+.bars i:nth-child(3) { animation-delay: 0.3s; }
+.bars i:nth-child(4) { animation-delay: 0.45s; }
+.bars i:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes bar-bounce {
+  0%, 100% { transform: scaleY(0.3); }
+  50%      { transform: scaleY(1); }
+}
+
+/* The "transcribed" Bangla sentence */
+.transcript {
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--green-700);
+  border-radius: var(--radius-small);
+  background-color: var(--green-50);
+}
+
+.transcript-label {
+  color: var(--gray-600);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.transcript-text,
+.voice-sample {
+  font-family: "Hind Siliguri", var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--gray-900);
+}
+
+/* Landing page voice preview */
+.voice-sample {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--green-700);
+  border-radius: var(--radius-small);
+  background-color: var(--green-50);
+}
+
+.voice-fills {
+  color: var(--gray-600);
+  font-size: 0.9rem;
+}
+
+.voice-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.voice-fields li {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #c8e6c9;
+  border-radius: 999px;
+  background-color: var(--white);
+  font-size: 0.85rem;
+}
+
+.ai-panel > .btn {
+  align-self: flex-start;
+}
+
+/* Team column in the footer */
+.footer-team li {
+  line-height: 1.5;
+}
+
+.footer-team strong {
+  color: var(--white);
+}
+
+/* Let the overview panels shrink on narrow phones (long names are cut
+   with "…" inside the lists instead of pushing the page sideways). */
+.overview-top > *,
+.overview-lists > * {
+  min-width: 0;
+}
+
+/* The footer inside the dashboards sits under the main content */
+.dash-main .site-footer {
+  margin-top: 2rem;
+  padding-top: 3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mic-btn.is-listening,
+  .bars i {
+    animation: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .round2-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .ai-panel {
+    padding: 1.1rem;
+  }
+
+  .advice-figures {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    gap: 0.6rem;
+  }
+
+  .topbar .lang-switch button {
+    min-width: 2rem;
+    padding: 0.25rem 0.45rem;
+  }
+
+  .mic-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Narrow phones: the top bar holds the menu button, page title and EN | BN
+   switch. The "Demo mode" pill is hidden here to keep the title on one line;
+   the "Prototype" banner right below still marks everything as demo data. */
+@media (max-width: 480px) {
+  .topbar .demo-pill {
+    display: none;
+  }
+
+  .topbar .lang-switch {
+    margin-left: auto;
+  }
 }

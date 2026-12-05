@@ -7,37 +7,39 @@
   <title>Farmer Dashboard | KrishiConnect</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Poppins and Inter for English; Hind Siliguri for Bangla text (and the ৳ sign) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="dashboard-page" data-page="farmer">
+  <!-- Text marked with data-i18n is translated by js/i18n.js when BN is chosen -->
 
-  <a href="#main" class="skip-link" id="skip-link">Skip to main content</a>
+  <a href="#main" class="skip-link" id="skip-link" data-i18n>Skip to main content</a>
 
   <div class="dashboard">
 
     <!-- ==================== SIDEBAR ==================== -->
-    <aside class="sidebar" id="sidebar" aria-label="Dashboard menu">
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard menu" data-i18n-aria>
       <div class="sidebar-top">
         <a href="index.html" class="logo">
           <span class="logo-icon" aria-hidden="true">🌾</span>
           Krishi<span class="logo-accent">Connect</span>
         </a>
-        <button type="button" class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close menu">×</button>
+        <button type="button" class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close menu" data-i18n-aria>×</button>
       </div>
 
-      <nav aria-label="Farmer dashboard">
+      <nav aria-label="Farmer dashboard" data-i18n-aria>
         <ul class="side-nav">
-          <li><a href="#dashboard" data-nav="dashboard"><span class="nav-icon" aria-hidden="true">🏠</span> Dashboard</a></li>
-          <li><a href="#add-produce" data-nav="add-produce"><span class="nav-icon" aria-hidden="true">➕</span> Add Produce</a></li>
-          <li><a href="#products" data-nav="products"><span class="nav-icon" aria-hidden="true">📦</span> My Products</a></li>
+          <li><a href="#dashboard" data-nav="dashboard"><span class="nav-icon" aria-hidden="true">🏠</span> <span data-i18n>Dashboard</span></a></li>
+          <li><a href="#add-produce" data-nav="add-produce"><span class="nav-icon" aria-hidden="true">➕</span> <span data-i18n>Add Produce</span></a></li>
+          <li><a href="#products" data-nav="products"><span class="nav-icon" aria-hidden="true">📦</span> <span data-i18n>My Products</span></a></li>
           <li>
             <a href="#orders" data-nav="orders">
-              <span class="nav-icon" aria-hidden="true">🧾</span> Orders
-              <span class="nav-badge" id="nav-pending-badge" title="Orders waiting for your response"></span>
+              <span class="nav-icon" aria-hidden="true">🧾</span> <span data-i18n>Orders</span>
+              <span class="nav-badge" id="nav-pending-badge" title="Orders waiting for your response" data-i18n-title></span>
             </a>
           </li>
-          <li><a href="#tracking" data-nav="tracking"><span class="nav-icon" aria-hidden="true">🚚</span> Order Tracking</a></li>
+          <li><a href="#tracking" data-nav="tracking"><span class="nav-icon" aria-hidden="true">🚚</span> <span data-i18n>Order Tracking</span></a></li>
         </ul>
       </nav>
 
@@ -50,11 +52,11 @@
       </div>
 
       <div class="side-demo">
-        <a href="buyer.html" class="side-switch">🏪 Switch to Buyer view</a>
-        <button type="button" class="side-reset" id="reset-demo-btn">↺ Reset demo data</button>
+        <a href="buyer.html" class="side-switch"><span aria-hidden="true">🏪</span> <span data-i18n>Switch to Buyer view</span></a>
+        <button type="button" class="side-reset" id="reset-demo-btn"><span aria-hidden="true">↺</span> <span data-i18n>Reset demo data</span></button>
       </div>
 
-      <a href="index.html" class="side-back"><span aria-hidden="true">←</span> Back to Home</a>
+      <a href="index.html" class="side-back"><span aria-hidden="true">←</span> <span data-i18n>Back to Home</span></a>
     </aside>
 
     <!-- Dark overlay behind the sidebar on mobile; clicking it closes the menu -->
@@ -63,25 +65,29 @@
     <!-- ==================== MAIN AREA ==================== -->
     <div class="dash-main">
       <header class="topbar">
-        <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu">☰</button>
+        <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu" data-i18n-aria>☰</button>
         <div>
-          <p class="topbar-eyebrow">Farmer Dashboard</p>
+          <p class="topbar-eyebrow" data-i18n>Farmer Dashboard</p>
           <h1 id="page-title">Dashboard</h1>
         </div>
-        <span class="demo-pill">Demo mode</span>
+        <span class="demo-pill" data-i18n>Demo mode</span>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria>
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="bn" aria-pressed="false">BN</button>
+        </div>
       </header>
 
       <main class="dash-content" id="main" tabindex="-1">
         <p class="demo-banner" role="note">
-          <strong>Prototype:</strong> all farmers, buyers, products and orders are fictional demo data.
-          Changes are shared with the Buyer view in this browser tab and are cleared when you close the tab.
+          <strong data-i18n>Prototype:</strong> <span data-i18n>all farmers, buyers, products and orders are fictional demo data.
+          Changes are shared with the Buyer view in this browser tab and are cleared when you close the tab.</span>
         </p>
 
         <!-- ========== SECTION: DASHBOARD OVERVIEW ========== -->
         <section class="dash-section" id="section-dashboard" aria-labelledby="dashboard-heading">
           <div class="welcome">
-            <h2 id="dashboard-heading" tabindex="-1">Welcome back, <span id="welcome-name">Rahim</span> 👋</h2>
-            <p><span id="today-date"></span> · Here is an overview of your farm business.</p>
+            <h2 id="dashboard-heading" tabindex="-1"><span data-i18n>Welcome back,</span> <span id="welcome-name">Rahim</span> 👋</h2>
+            <p><span id="today-date"></span> · <span data-i18n>Here is an overview of your farm business.</span></p>
           </div>
 
           <div class="overview-top">
@@ -89,14 +95,14 @@
             <article class="panel profile-card">
               <span class="avatar avatar-lg" data-profile-initials aria-hidden="true">RU</span>
               <div class="profile-info">
-                <span class="demo-tag-inline">Demo profile</span>
+                <span class="demo-tag-inline" data-i18n>Demo profile</span>
                 <h3 data-profile="name">Rahim Uddin</h3>
                 <dl class="profile-facts">
-                  <div><dt>Farm</dt><dd data-profile="farm">Rahim Agro Farm</dd></div>
-                  <div><dt>Location</dt><dd data-profile="location">Bogura, Bangladesh</dd></div>
-                  <div><dt>Role</dt><dd>Farmer</dd></div>
+                  <div><dt data-i18n>Farm</dt><dd data-profile="farm">Rahim Agro Farm</dd></div>
+                  <div><dt data-i18n>Location</dt><dd data-profile="location">Bogura, Bangladesh</dd></div>
+                  <div><dt data-i18n>Role</dt><dd data-i18n>Farmer</dd></div>
                 </dl>
-                <button type="button" class="btn btn-outline btn-sm" id="edit-profile-btn">Edit Profile</button>
+                <button type="button" class="btn btn-outline btn-sm" id="edit-profile-btn" data-i18n>Edit Profile</button>
               </div>
             </article>
 
@@ -104,17 +110,17 @@
             <div class="quick-actions">
               <a href="#add-produce" class="quick-action">
                 <span class="qa-icon" aria-hidden="true">➕</span>
-                <span><strong>Add New Produce</strong><small>List a new crop for buyers</small></span>
+                <span><strong data-i18n>Add New Produce</strong><small data-i18n>List a new crop for buyers</small></span>
                 <span class="qa-arrow" aria-hidden="true">→</span>
               </a>
               <a href="#orders" class="quick-action">
                 <span class="qa-icon" aria-hidden="true">🧾</span>
-                <span><strong>View Orders</strong><small id="qa-orders-note">Review buyer orders</small></span>
+                <span><strong data-i18n>View Orders</strong><small id="qa-orders-note">Review buyer orders</small></span>
                 <span class="qa-arrow" aria-hidden="true">→</span>
               </a>
               <a href="#tracking" class="quick-action">
                 <span class="qa-icon" aria-hidden="true">🚚</span>
-                <span><strong>Track Orders</strong><small>Follow each order to delivery</small></span>
+                <span><strong data-i18n>Track Orders</strong><small data-i18n>Follow each order to delivery</small></span>
                 <span class="qa-arrow" aria-hidden="true">→</span>
               </a>
             </div>
@@ -123,39 +129,39 @@
           <!-- Summary numbers (calculated from the demo data by JavaScript) -->
           <div class="stats-grid">
             <article class="panel stat-card">
-              <p class="stat-label"><span aria-hidden="true">📦</span> Total Listed Products</p>
+              <p class="stat-label"><span aria-hidden="true">📦</span> <span data-i18n>Total Listed Products</span></p>
               <p class="stat-value" id="stat-products">0</p>
               <p class="stat-note" id="stat-products-note"></p>
             </article>
             <article class="panel stat-card">
-              <p class="stat-label"><span aria-hidden="true">⏳</span> Active Orders</p>
+              <p class="stat-label"><span aria-hidden="true">⏳</span> <span data-i18n>Active Orders</span></p>
               <p class="stat-value" id="stat-active">0</p>
               <p class="stat-note" id="stat-active-note"></p>
             </article>
             <article class="panel stat-card">
-              <p class="stat-label"><span aria-hidden="true">✅</span> Completed Orders</p>
+              <p class="stat-label"><span aria-hidden="true">✅</span> <span data-i18n>Completed Orders</span></p>
               <p class="stat-value" id="stat-completed">0</p>
-              <p class="stat-note">Delivered to buyers</p>
+              <p class="stat-note" data-i18n>Delivered to buyers</p>
             </article>
             <article class="panel stat-card">
-              <p class="stat-label"><span aria-hidden="true">⚖️</span> Total Available Produce</p>
+              <p class="stat-label"><span aria-hidden="true">⚖️</span> <span data-i18n>Total Available Produce</span></p>
               <p class="stat-value" id="stat-quantity">0 kg</p>
-              <p class="stat-note">In active listings</p>
+              <p class="stat-note" data-i18n>In active listings</p>
             </article>
           </div>
 
           <div class="overview-lists">
             <article class="panel">
               <div class="panel-head">
-                <h3>Recently Added Products</h3>
-                <a href="#products" class="link-btn">View all</a>
+                <h3 data-i18n>Recently Added Products</h3>
+                <a href="#products" class="link-btn" data-i18n>View all</a>
               </div>
               <ul class="mini-list" id="recent-products"></ul>
             </article>
             <article class="panel">
               <div class="panel-head">
-                <h3>Recent Orders</h3>
-                <a href="#orders" class="link-btn">View all</a>
+                <h3 data-i18n>Recent Orders</h3>
+                <a href="#orders" class="link-btn" data-i18n>View all</a>
               </div>
               <ul class="mini-list" id="recent-orders"></ul>
             </article>
@@ -174,91 +180,134 @@
           <form class="panel" id="produce-form" novalidate>
             <div class="form-alert" id="form-alert" role="alert" hidden></div>
 
+            <!-- Bangla Voice-to-Listing (simulated: no microphone, js/ai-demo.js) -->
+            <div class="ai-panel ai-voice">
+              <div class="ai-panel-top">
+                <h3><span aria-hidden="true">🎙️</span> <span data-i18n>Bangla Voice-to-Listing</span></h3>
+                <span class="r2-badge" data-i18n>Planned Round 2 Feature</span>
+              </div>
+              <p class="ai-desc" data-i18n>Speak your listing in Bangla and the form fills itself in.</p>
+              <div class="voice-row">
+                <button type="button" class="mic-btn" id="mic-btn">
+                  <span class="mic-icon" aria-hidden="true">🎤</span>
+                  <span id="mic-label">Speak in Bangla</span>
+                </button>
+                <div class="listening" id="listening" hidden>
+                  <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                  <span data-i18n>Listening…</span>
+                </div>
+              </div>
+              <div class="transcript" id="transcript" role="status" hidden>
+                <p class="transcript-label" data-i18n>Transcribed (sample):</p>
+                <p class="transcript-text" id="transcript-text" lang="bn"></p>
+              </div>
+              <p class="ai-note" data-i18n>Simulated demo: no real microphone or speech recognition is used.</p>
+            </div>
+
             <div class="form-grid">
               <div class="form-field">
-                <label for="product-name">Product Name <span class="required">*</span></label>
-                <input type="text" id="product-name" placeholder="e.g. Tomato" maxlength="60" aria-describedby="product-name-error">
+                <label for="product-name"><span data-i18n>Product Name</span> <span class="required">*</span></label>
+                <input type="text" id="product-name" placeholder="e.g. Tomato" data-i18n-placeholder maxlength="60" aria-describedby="product-name-error">
                 <p class="field-error" id="product-name-error"></p>
               </div>
 
               <div class="form-field">
-                <label for="product-category">Product Category <span class="required">*</span></label>
+                <label for="product-category"><span data-i18n>Product Category</span> <span class="required">*</span></label>
                 <select id="product-category" aria-describedby="product-category-error">
-                  <option value="">Choose a category</option>
-                  <option>Vegetables</option>
-                  <option>Fruits</option>
-                  <option>Grains</option>
-                  <option>Other Agricultural Products</option>
+                  <option value="" data-i18n>Choose a category</option>
+                  <option value="Vegetables" data-i18n>Vegetables</option>
+                  <option value="Fruits" data-i18n>Fruits</option>
+                  <option value="Grains" data-i18n>Grains</option>
+                  <option value="Other Agricultural Products" data-i18n>Other Agricultural Products</option>
                 </select>
                 <p class="field-error" id="product-category-error"></p>
               </div>
 
               <div class="form-field">
-                <label for="product-quantity">Available Quantity <span class="required">*</span></label>
-                <input type="number" id="product-quantity" min="0" step="any" placeholder="e.g. 500" aria-describedby="product-quantity-error">
+                <label for="product-quantity"><span data-i18n>Available Quantity</span> <span class="required">*</span></label>
+                <input type="number" id="product-quantity" min="0" step="any" placeholder="e.g. 500" data-i18n-placeholder aria-describedby="product-quantity-error">
                 <p class="field-error" id="product-quantity-error"></p>
               </div>
 
               <div class="form-field">
-                <label for="product-unit">Quantity Unit <span class="required">*</span></label>
+                <label for="product-unit"><span data-i18n>Quantity Unit</span> <span class="required">*</span></label>
                 <select id="product-unit" aria-describedby="product-unit-hint product-unit-error">
-                  <option value="kg">kg</option>
-                  <option value="quintal">quintal</option>
-                  <option value="ton">ton</option>
+                  <option value="kg" data-i18n>kg</option>
+                  <option value="quintal" data-i18n>quintal</option>
+                  <option value="ton" data-i18n>ton</option>
                 </select>
-                <p class="field-hint" id="product-unit-hint">1 quintal = 100 kg · 1 ton = 1,000 kg</p>
+                <p class="field-hint" id="product-unit-hint" data-i18n>1 quintal = 100 kg · 1 ton = 1,000 kg</p>
                 <p class="field-error" id="product-unit-error"></p>
               </div>
 
               <div class="form-field">
-                <label for="product-price">Price per Unit (BDT) <span class="required">*</span></label>
-                <input type="number" id="product-price" min="0" step="any" placeholder="e.g. 45" aria-describedby="product-price-error">
+                <label for="product-price"><span data-i18n>Price per Unit (BDT)</span> <span class="required">*</span></label>
+                <input type="number" id="product-price" min="0" step="any" placeholder="e.g. 45" data-i18n-placeholder aria-describedby="product-price-error">
                 <p class="field-error" id="product-price-error"></p>
               </div>
 
               <div class="form-field">
-                <label for="product-location">Location <span class="required">*</span></label>
-                <input type="text" id="product-location" placeholder="e.g. Sherpur, Bogura" maxlength="80" aria-describedby="product-location-error">
+                <label for="product-location"><span data-i18n>Location</span> <span class="required">*</span></label>
+                <input type="text" id="product-location" placeholder="e.g. Sherpur, Bogura" data-i18n-placeholder maxlength="80" aria-describedby="product-location-error">
                 <p class="field-error" id="product-location-error"></p>
               </div>
 
+              <!-- DAM Fair-Price Advisor (sample prices, js/ai-demo.js) -->
+              <div class="form-field full">
+                <div class="ai-panel ai-advisor">
+                  <div class="ai-panel-top">
+                    <h3><span aria-hidden="true">⚖️</span> <span data-i18n>DAM Fair-Price Advisor</span></h3>
+                    <span class="r2-badge" data-i18n>Planned Round 2 Feature</span>
+                  </div>
+                  <div class="advisor-controls">
+                    <div class="advisor-pick">
+                      <label for="advisor-crop" data-i18n>Compare with crop</label>
+                      <select id="advisor-crop" class="input"></select>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm" id="advisor-apply" data-i18n>Use reference price</button>
+                  </div>
+                  <div id="advisor-result" aria-live="polite"></div>
+                  <p class="ai-note" data-i18n>Demo with sample data. These are sample prices, not official DAM (Department of Agricultural Marketing) prices.</p>
+                </div>
+              </div>
+
               <div class="form-field">
-                <label for="product-harvest">Harvest Date <span class="required">*</span></label>
+                <label for="product-harvest"><span data-i18n>Harvest Date</span> <span class="required">*</span></label>
                 <input type="date" id="product-harvest" aria-describedby="product-harvest-error">
                 <p class="field-error" id="product-harvest-error"></p>
               </div>
 
               <div class="form-field">
-                <label for="product-status">Listing Status</label>
+                <label for="product-status" data-i18n>Listing Status</label>
                 <select id="product-status" aria-describedby="product-status-hint">
-                  <option value="Active">Active: visible to buyers</option>
-                  <option value="Paused">Paused: hidden from buyers</option>
+                  <option value="Active" data-i18n>Active: visible to buyers</option>
+                  <option value="Paused" data-i18n>Paused: hidden from buyers</option>
                 </select>
-                <p class="field-hint" id="product-status-hint">Pause a listing when stock is reserved.</p>
+                <p class="field-hint" id="product-status-hint" data-i18n>Pause a listing when stock is reserved.</p>
               </div>
 
               <div class="form-field full">
-                <label for="product-description">Product Description <span class="required">*</span></label>
-                <textarea id="product-description" rows="4" maxlength="400" placeholder="Variety, quality grade, packaging, storage…" aria-describedby="product-description-error"></textarea>
+                <label for="product-description"><span data-i18n>Product Description</span> <span class="required">*</span></label>
+                <textarea id="product-description" rows="4" maxlength="400" placeholder="Variety, quality grade, packaging, storage…" data-i18n-placeholder aria-describedby="product-description-error"></textarea>
                 <p class="field-error" id="product-description-error"></p>
               </div>
 
               <div class="form-field full">
-                <label for="product-image">Product Image (optional)</label>
+                <label for="product-image" data-i18n>Product Image (optional)</label>
                 <input type="file" id="product-image" accept="image/*" aria-describedby="product-image-hint product-image-error">
-                <p class="field-hint" id="product-image-hint">The image stays in your browser (nothing is uploaded) and is shown to buyers in this demo. Max 5 MB.</p>
+                <p class="field-hint" id="product-image-hint" data-i18n>The image stays in your browser (nothing is uploaded) and is shown to buyers in this demo. Max 5 MB.</p>
                 <p class="field-error" id="product-image-error"></p>
                 <div class="image-preview" id="image-preview" hidden>
                   <img id="image-preview-img" src="" alt="Preview of the selected product image">
-                  <button type="button" class="btn btn-ghost btn-sm" id="remove-image-btn">Remove image</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="remove-image-btn" data-i18n>Remove image</button>
                 </div>
               </div>
             </div>
 
             <div class="form-actions">
               <button type="submit" class="btn btn-primary" id="form-submit-btn">Add Product</button>
-              <button type="button" class="btn btn-ghost" id="form-reset-btn">Reset Form</button>
-              <button type="button" class="btn btn-outline" id="form-cancel-btn">Cancel</button>
+              <button type="button" class="btn btn-ghost" id="form-reset-btn" data-i18n>Reset Form</button>
+              <button type="button" class="btn btn-outline" id="form-cancel-btn" data-i18n>Cancel</button>
             </div>
           </form>
         </section>
@@ -267,22 +316,22 @@
         <section class="dash-section" id="section-products" aria-labelledby="products-heading" hidden>
           <div class="section-head">
             <div>
-              <h2 id="products-heading" tabindex="-1">My Products</h2>
-              <p>All produce you have listed on KrishiConnect.</p>
+              <h2 id="products-heading" tabindex="-1" data-i18n>My Products</h2>
+              <p data-i18n>All produce you have listed on KrishiConnect.</p>
             </div>
-            <a href="#add-produce" class="btn btn-primary btn-sm">+ Add Produce</a>
+            <a href="#add-produce" class="btn btn-primary btn-sm" data-i18n>+ Add Produce</a>
           </div>
 
           <div class="toolbar">
-            <label for="product-search" class="visually-hidden">Search products</label>
-            <input type="search" id="product-search" class="input search" placeholder="Search by name or location…">
-            <label for="product-filter" class="visually-hidden">Filter by category</label>
+            <label for="product-search" class="visually-hidden" data-i18n>Search products</label>
+            <input type="search" id="product-search" class="input search" placeholder="Search by name or location…" data-i18n-placeholder>
+            <label for="product-filter" class="visually-hidden" data-i18n>Filter by category</label>
             <select id="product-filter" class="input">
-              <option value="All">All categories</option>
-              <option>Vegetables</option>
-              <option>Fruits</option>
-              <option>Grains</option>
-              <option>Other Agricultural Products</option>
+              <option value="All" data-i18n>All categories</option>
+              <option value="Vegetables" data-i18n>Vegetables</option>
+              <option value="Fruits" data-i18n>Fruits</option>
+              <option value="Grains" data-i18n>Grains</option>
+              <option value="Other Agricultural Products" data-i18n>Other Agricultural Products</option>
             </select>
             <p class="result-count" id="product-count" aria-live="polite"></p>
           </div>
@@ -295,18 +344,18 @@
         <section class="dash-section" id="section-orders" aria-labelledby="orders-heading" hidden>
           <div class="section-head">
             <div>
-              <h2 id="orders-heading" tabindex="-1">Incoming Orders</h2>
-              <p>Incoming orders from buyers. Accept, reject and update each order as it moves forward.</p>
+              <h2 id="orders-heading" tabindex="-1" data-i18n>Incoming Orders</h2>
+              <p data-i18n>Incoming orders from buyers. Accept, reject and update each order as it moves forward.</p>
             </div>
-            <span class="demo-tag-inline">Sample orders</span>
+            <span class="demo-tag-inline" data-i18n>Sample orders</span>
           </div>
 
           <div class="toolbar">
-            <label for="order-search" class="visually-hidden">Search orders</label>
-            <input type="search" id="order-search" class="input search" placeholder="Search by order ID, buyer or product…">
+            <label for="order-search" class="visually-hidden" data-i18n>Search orders</label>
+            <input type="search" id="order-search" class="input search" placeholder="Search by order ID, buyer or product…" data-i18n-placeholder>
             <p class="result-count" id="order-count" aria-live="polite"></p>
           </div>
-          <div class="chip-group" id="order-filters" role="group" aria-label="Filter orders by status"></div>
+          <div class="chip-group" id="order-filters" role="group" aria-label="Filter orders by status" data-i18n-aria></div>
 
           <div class="order-list" id="order-list"></div>
           <div class="empty-state" id="orders-empty" hidden></div>
@@ -316,15 +365,15 @@
         <section class="dash-section" id="section-tracking" aria-labelledby="tracking-heading" hidden>
           <div class="section-head">
             <div>
-              <h2 id="tracking-heading" tabindex="-1">Order Tracking</h2>
-              <p>Choose an order to see how far it has progressed.</p>
+              <h2 id="tracking-heading" tabindex="-1" data-i18n>Order Tracking</h2>
+              <p data-i18n>Choose an order to see how far it has progressed.</p>
             </div>
           </div>
 
           <div class="tracking-layout">
             <article class="panel">
               <div class="track-picker">
-                <label for="track-select">Choose an order</label>
+                <label for="track-select" data-i18n>Choose an order</label>
                 <select id="track-select" class="input"></select>
               </div>
               <div id="track-summary"></div>
@@ -332,13 +381,61 @@
 
             <article class="panel">
               <div id="track-timeline" aria-live="polite"></div>
-              <p class="track-notice" role="note">
+              <p class="track-notice" role="note" data-i18n>
                 Demo tracking: Order progress is simulated and does not represent live GPS or real delivery updates.
               </p>
             </article>
           </div>
         </section>
       </main>
+
+      <!-- ==================== FOOTER (same on every page) ==================== -->
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div class="footer-brand">
+            <a href="index.html#home" class="logo logo-light">
+              <span class="logo-icon" aria-hidden="true">🌾</span>
+              Krishi<span class="logo-accent">Connect</span>
+            </a>
+            <p data-i18n>Connecting Bangladeshi farmers directly with the businesses that buy their produce.</p>
+          </div>
+
+          <nav class="footer-col" aria-label="Footer navigation" data-i18n-aria>
+            <h3 data-i18n>Explore</h3>
+            <ul>
+              <li><a href="index.html#home" data-i18n>Home</a></li>
+              <li><a href="buyer.html#marketplace" data-i18n>Marketplace</a></li>
+              <li><a href="farmer.html" data-i18n>For Farmers</a></li>
+              <li><a href="index.html#about" data-i18n>About</a></li>
+            </ul>
+          </nav>
+
+          <div class="footer-col">
+            <h3 data-i18n>Get Started</h3>
+            <ul>
+              <li><a href="index.html#roles" data-i18n>Choose Your Role</a></li>
+              <li><a href="farmer.html" data-i18n>Farmer Dashboard</a></li>
+              <li><a href="buyer.html" data-i18n>Buyer Dashboard</a></li>
+              <li><a href="index.html#how-it-works" data-i18n>How It Works</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 data-i18n>Team</h3>
+            <ul class="footer-team">
+              <li><strong>Team UNITED_NARI_S</strong></li>
+              <li data-i18n>Department of Computer Science and Engineering</li>
+              <li data-i18n>University of Dhaka</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="container">
+            <p data-i18n>© 2026 KrishiConnect. Prototype for demonstration purposes.</p>
+          </div>
+        </div>
+      </footer>
     </div>
   </div>
 
@@ -347,27 +444,27 @@
   <!-- Product details -->
   <dialog class="modal" id="details-dialog" aria-labelledby="details-title">
     <div class="modal-head">
-      <h2 id="details-title">Product Details</h2>
-      <button type="button" class="icon-btn" data-close-dialog aria-label="Close">×</button>
+      <h2 id="details-title" data-i18n>Product Details</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close" data-i18n-aria>×</button>
     </div>
     <div class="modal-body" id="details-body"></div>
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog>Close</button>
-      <button type="button" class="btn btn-primary btn-sm" id="details-edit-btn">Edit Product</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog data-i18n>Close</button>
+      <button type="button" class="btn btn-primary btn-sm" id="details-edit-btn" data-i18n>Edit Product</button>
     </div>
   </dialog>
 
-  <!-- "Are you sure?" confirmation -->
+  <!-- "Are you sure?" confirmation (texts are set by JavaScript) -->
   <dialog class="modal" id="confirm-dialog" aria-labelledby="confirm-title">
     <div class="modal-head">
       <h2 id="confirm-title">Are you sure?</h2>
-      <button type="button" class="icon-btn" data-close-dialog aria-label="Close">×</button>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close" data-i18n-aria>×</button>
     </div>
     <div class="modal-body">
       <p id="confirm-message"></p>
     </div>
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog>Cancel</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog data-i18n>Cancel</button>
       <button type="button" class="btn btn-danger btn-sm" id="confirm-ok-btn">Confirm</button>
     </div>
   </dialog>
@@ -376,30 +473,30 @@
   <dialog class="modal" id="profile-dialog" aria-labelledby="profile-title">
     <form id="profile-form" novalidate>
       <div class="modal-head">
-        <h2 id="profile-title">Edit Profile</h2>
-        <button type="button" class="icon-btn" data-close-dialog aria-label="Close">×</button>
+        <h2 id="profile-title" data-i18n>Edit Profile</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Close" data-i18n-aria>×</button>
       </div>
       <div class="modal-body">
-        <p class="form-alert alert-info">Demo only: changes last until you reload the page.</p>
+        <p class="form-alert alert-info" data-i18n>Demo only: changes last until you close this tab.</p>
         <div class="form-field">
-          <label for="profile-name">Farmer Name</label>
+          <label for="profile-name" data-i18n>Farmer Name</label>
           <input type="text" id="profile-name" maxlength="50" aria-describedby="profile-name-error">
           <p class="field-error" id="profile-name-error"></p>
         </div>
         <div class="form-field">
-          <label for="profile-farm">Farm Name</label>
+          <label for="profile-farm" data-i18n>Farm Name</label>
           <input type="text" id="profile-farm" maxlength="60" aria-describedby="profile-farm-error">
           <p class="field-error" id="profile-farm-error"></p>
         </div>
         <div class="form-field">
-          <label for="profile-location">Location</label>
+          <label for="profile-location" data-i18n>Location</label>
           <input type="text" id="profile-location" maxlength="60" aria-describedby="profile-location-error">
           <p class="field-error" id="profile-location-error"></p>
         </div>
       </div>
       <div class="modal-foot">
-        <button type="button" class="btn btn-ghost btn-sm" data-close-dialog>Cancel</button>
-        <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-dialog data-i18n>Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm" data-i18n>Save Profile</button>
       </div>
     </form>
   </dialog>
@@ -407,9 +504,11 @@
   <!-- Small pop-up message for feedback after actions -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Order matters: shared data, then shared helpers, then this page's code -->
+  <!-- Order matters: shared data, language, shared helpers, Round 2 previews, then this page's code -->
   <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/ai-demo.js"></script>
   <script src="js/farmer.js"></script>
 </body>
 </html>
