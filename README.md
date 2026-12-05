@@ -104,7 +104,7 @@ The structure above is illustrative. Refer to the actual repository for the comp
 1. Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/rupanty-2025/KrishiConnect.git
 ```
 
 2. Navigate to the project folder:
@@ -151,8 +151,8 @@ By proposing better connections between farmers and buyers, KrishiConnect aims t
 
 ## 12. Project Links
 
-- **GitHub Repository:** YOUR_GITHUB_REPOSITORY_URL
-- **Live Prototype:** To be added
+- **GitHub Repository:** https://github.com/rupanty-2025/KrishiConnect.git
+- **Live Prototype:** https://krishiconnect-fby2.netlify.app/
 - **Pitch Deck:** To be added
 - **Video Presentation:** To be added
 
