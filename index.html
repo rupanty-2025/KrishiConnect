@@ -29,13 +29,12 @@
       <div class="nav-menu">
         <ul class="nav-links">
           <li><a href="#home" class="active">Home</a></li>
-          <li><a href="#featured">Marketplace</a></li>
-          <li><a href="#benefits">For Farmers</a></li>
+          <li><a href="#featured" data-coming-soon="The buyer marketplace">Marketplace</a></li>
+          <li><a href="farmer.html">For Farmers</a></li>
           <li><a href="#about">About</a></li>
         </ul>
         <div class="nav-actions">
-          <a href="#" class="btn btn-text">Login</a>
-          <a href="#" class="btn btn-primary btn-small">Sign Up</a>
+          <a href="#roles" class="btn btn-primary btn-small">Get Started</a>
         </div>
       </div>
     </nav>
@@ -48,20 +47,20 @@
       <div class="container hero-grid">
         <div class="hero-content">
           <p class="eyebrow">Bangladesh's farm-to-business marketplace</p>
-          <h1>From the field to your business, <span class="highlight">without the middlemen.</span></h1>
+          <h1>Connecting Farmers Directly to <span class="highlight">Better Opportunities</span></h1>
           <p class="hero-text">
-            KrishiConnect links farmers across Bangladesh directly with restaurants,
-            retailers, wholesalers and processors. Farmers earn fairer prices,
-            buyers get fresher produce, and everyone sees exactly where their food comes from.
+            KrishiConnect helps farmers across Bangladesh showcase their produce, connect
+            with grocery shops, wholesalers, restaurants and supermarkets, and manage
+            every order transparently, from listing to delivery.
           </p>
           <div class="hero-buttons">
-            <a href="#featured" class="btn btn-primary">Explore Marketplace</a>
-            <a href="#benefits" class="btn btn-outline">Join as Farmer</a>
+            <a href="farmer.html" class="btn btn-primary">Continue as Farmer</a>
+            <a href="#roles" class="btn btn-outline" data-coming-soon="The buyer experience">Explore as Buyer</a>
           </div>
-          <ul class="hero-stats" aria-label="Platform highlights (sample figures)">
-            <li><strong>64</strong><span>districts reachable</span></li>
-            <li><strong>0</strong><span>middlemen in between</span></li>
-            <li><strong>100%</strong><span>transparent pricing</span></li>
+          <ul class="hero-points">
+            <li>Direct farmer-to-buyer trade</li>
+            <li>Transparent pricing in BDT</li>
+            <li>Simple order tracking</li>
           </ul>
         </div>
 
@@ -69,6 +68,7 @@
           <img
             src="https://placehold.co/560x460/2e7d32/ffffff?text=Fresh+from+Bangladeshi+Farms"
             alt="Placeholder image representing fresh produce from Bangladeshi farms"
+            data-fallback="🌾 Fresh from Bangladeshi farms"
             width="560" height="460">
           <div class="hero-badge">
             <span class="badge-icon" aria-hidden="true">✓</span>
@@ -77,6 +77,44 @@
               <small>Quality-checked listings</small>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROLE SELECTION ==================== -->
+    <section class="section roles" id="roles">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Get started</p>
+          <h2>Choose How You Use KrishiConnect</h2>
+          <p>Farmers and buyers get different interfaces, each designed around their own work.</p>
+        </header>
+
+        <div class="role-grid">
+          <article class="role-card role-farmer">
+            <div class="role-icon" aria-hidden="true">👨‍🌾</div>
+            <h3>I'm a Farmer</h3>
+            <p>Manage your farm business from one simple dashboard.</p>
+            <ul class="benefit-list">
+              <li>List produce with your own price</li>
+              <li>Review and accept buyer orders</li>
+              <li>Update and track order progress</li>
+            </ul>
+            <a href="farmer.html" class="btn btn-primary">Continue as Farmer</a>
+          </article>
+
+          <article class="role-card role-buyer">
+            <span class="soon-tag">Coming soon</span>
+            <div class="role-icon" aria-hidden="true">🏪</div>
+            <h3>I'm a Buyer</h3>
+            <p>Grocery shops, wholesalers, restaurants and supermarkets.</p>
+            <ul class="benefit-list">
+              <li>Browse produce directly from farms</li>
+              <li>Place bulk orders at agreed prices</li>
+              <li>Follow each order to delivery</li>
+            </ul>
+            <button type="button" class="btn btn-outline" data-coming-soon="The buyer experience">Explore as Buyer</button>
+          </article>
         </div>
       </div>
     </section>
@@ -131,7 +169,7 @@
               <li><strong>Price visibility</strong> — see market rates before you sell.</li>
               <li><strong>Reliable demand</strong> — receive bulk and repeat orders.</li>
             </ul>
-            <a href="#" class="btn btn-primary">Join as Farmer</a>
+            <a href="farmer.html" class="btn btn-primary">Continue as Farmer</a>
           </article>
 
           <article class="benefit-panel benefit-buyers">
@@ -142,7 +180,7 @@
               <li><strong>Lower costs</strong> — cut out layers of commission.</li>
               <li><strong>Bulk sourcing</strong> — order large volumes from multiple farms.</li>
             </ul>
-            <a href="#featured" class="btn btn-outline">Start Sourcing</a>
+            <button type="button" class="btn btn-outline" data-coming-soon="The buyer experience">Start Sourcing</button>
           </article>
         </div>
       </div>
@@ -165,7 +203,7 @@
         <div class="product-grid">
           <article class="product-card">
             <div class="product-image">
-              <img src="https://placehold.co/400x280/e8f5e9/2e7d32?text=Aman+Rice" alt="Placeholder image for Aman rice" width="400" height="280" loading="lazy">
+              <img src="https://placehold.co/400x280/e8f5e9/2e7d32?text=Aman+Rice" alt="Placeholder image for Aman rice" data-fallback="🧺 Aman Rice (sample)" width="400" height="280" loading="lazy">
               <span class="demo-tag">Sample</span>
             </div>
             <div class="product-body">
@@ -180,7 +218,7 @@
 
           <article class="product-card">
             <div class="product-image">
-              <img src="https://placehold.co/400x280/fff3e0/e65100?text=Potatoes" alt="Placeholder image for potatoes" width="400" height="280" loading="lazy">
+              <img src="https://placehold.co/400x280/fff3e0/e65100?text=Potatoes" alt="Placeholder image for potatoes" data-fallback="🧺 Potatoes (sample)" width="400" height="280" loading="lazy">
               <span class="demo-tag">Sample</span>
             </div>
             <div class="product-body">
@@ -195,7 +233,7 @@
 
           <article class="product-card">
             <div class="product-image">
-              <img src="https://placehold.co/400x280/fffde7/f57f17?text=Mangoes" alt="Placeholder image for mangoes" width="400" height="280" loading="lazy">
+              <img src="https://placehold.co/400x280/fffde7/f57f17?text=Mangoes" alt="Placeholder image for mangoes" data-fallback="🧺 Mangoes (sample)" width="400" height="280" loading="lazy">
               <span class="demo-tag">Sample</span>
             </div>
             <div class="product-body">
@@ -210,7 +248,7 @@
 
           <article class="product-card">
             <div class="product-image">
-              <img src="https://placehold.co/400x280/fce4ec/c62828?text=Red+Lentils" alt="Placeholder image for red lentils" width="400" height="280" loading="lazy">
+              <img src="https://placehold.co/400x280/fce4ec/c62828?text=Red+Lentils" alt="Placeholder image for red lentils" data-fallback="🧺 Red Lentils (sample)" width="400" height="280" loading="lazy">
               <span class="demo-tag">Sample</span>
             </div>
             <div class="product-body">
@@ -225,7 +263,7 @@
         </div>
 
         <div class="center">
-          <a href="#" class="btn btn-outline">View Full Marketplace</a>
+          <button type="button" class="btn btn-outline" data-coming-soon="The full marketplace">View Full Marketplace</button>
         </div>
       </div>
     </section>
@@ -241,8 +279,8 @@
           </p>
         </div>
         <div class="cta-buttons">
-          <a href="#" class="btn btn-light">Join as Farmer</a>
-          <a href="#featured" class="btn btn-outline-light">Explore Marketplace</a>
+          <a href="farmer.html" class="btn btn-light">Continue as Farmer</a>
+          <button type="button" class="btn btn-outline-light" data-coming-soon="The buyer experience">Explore as Buyer</button>
         </div>
       </div>
     </section>
@@ -264,17 +302,17 @@
         <h3>Explore</h3>
         <ul>
           <li><a href="#home">Home</a></li>
-          <li><a href="#featured">Marketplace</a></li>
-          <li><a href="#benefits">For Farmers</a></li>
+          <li><a href="#featured" data-coming-soon="The buyer marketplace">Marketplace</a></li>
+          <li><a href="farmer.html">For Farmers</a></li>
           <li><a href="#about">About</a></li>
         </ul>
       </nav>
 
       <div class="footer-col">
-        <h3>Account</h3>
+        <h3>Get Started</h3>
         <ul>
-          <li><a href="#">Login</a></li>
-          <li><a href="#">Sign Up</a></li>
+          <li><a href="#roles">Choose Your Role</a></li>
+          <li><a href="farmer.html">Farmer Dashboard</a></li>
           <li><a href="#how-it-works">How It Works</a></li>
         </ul>
       </div>
@@ -296,5 +334,9 @@
     </div>
   </footer>
 
+  <!-- Small pop-up message used for "coming soon" notices -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
 </body>
 </html>

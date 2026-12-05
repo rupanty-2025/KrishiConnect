@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KrishiConnect farmer dashboard prototype: list produce, manage buyer orders and track deliveries.">
+  <title>Farmer Dashboard | KrishiConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- data-page="farmer" tells js/script.js to start the dashboard code -->
+<body class="dashboard-page" data-page="farmer">
+
+  <a href="#main" class="skip-link" id="skip-link">Skip to main content</a>
+
+  <div class="dashboard">
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard menu">
+      <div class="sidebar-top">
+        <a href="index.html" class="logo">
+          <span class="logo-icon" aria-hidden="true">🌾</span>
+          Krishi<span class="logo-accent">Connect</span>
+        </a>
+        <button type="button" class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close menu">×</button>
+      </div>
+
+      <nav aria-label="Farmer dashboard">
+        <ul class="side-nav">
+          <li><a href="#dashboard" data-nav="dashboard"><span class="nav-icon" aria-hidden="true">🏠</span> Dashboard</a></li>
+          <li><a href="#add-produce" data-nav="add-produce"><span class="nav-icon" aria-hidden="true">➕</span> Add Produce</a></li>
+          <li><a href="#products" data-nav="products"><span class="nav-icon" aria-hidden="true">📦</span> My Products</a></li>
+          <li>
+            <a href="#orders" data-nav="orders">
+              <span class="nav-icon" aria-hidden="true">🧾</span> Orders
+              <span class="nav-badge" id="nav-pending-badge" title="Orders waiting for your response"></span>
+            </a>
+          </li>
+          <li><a href="#tracking" data-nav="tracking"><span class="nav-icon" aria-hidden="true">🚚</span> Order Tracking</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-profile">
+        <span class="avatar" data-profile-initials aria-hidden="true">RU</span>
+        <div>
+          <strong data-profile="name">Rahim Uddin</strong>
+          <small data-profile="farm">Rahim Agro Farm</small>
+        </div>
+      </div>
+
+      <a href="index.html" class="side-back"><span aria-hidden="true">←</span> Back to Home</a>
+    </aside>
+
+    <!-- Dark overlay behind the sidebar on mobile; clicking it closes the menu -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- ==================== MAIN AREA ==================== -->
+    <div class="dash-main">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu">☰</button>
+        <div>
+          <p class="topbar-eyebrow">Farmer Dashboard</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <span class="demo-pill">Demo mode</span>
+      </header>
+
+      <main class="dash-content" id="main" tabindex="-1">
+        <p class="demo-banner" role="note">
+          <strong>Prototype:</strong> the farmer, products and orders on this page are fictional demo data.
+          Your changes work in this browser tab only and reset when you reload the page.
+        </p>
+
+        <!-- ========== SECTION: DASHBOARD OVERVIEW ========== -->
+        <section class="dash-section" id="section-dashboard" aria-labelledby="dashboard-heading">
+          <div class="welcome">
+            <h2 id="dashboard-heading" tabindex="-1">Welcome back, <span id="welcome-name">Rahim</span> 👋</h2>
+            <p><span id="today-date"></span> · Here is an overview of your farm business.</p>
+          </div>
+
+          <div class="overview-top">
+            <!-- Farmer profile -->
+            <article class="panel profile-card">
+              <span class="avatar avatar-lg" data-profile-initials aria-hidden="true">RU</span>
+              <div class="profile-info">
+                <span class="demo-tag-inline">Demo profile</span>
+                <h3 data-profile="name">Rahim Uddin</h3>
+                <dl class="profile-facts">
+                  <div><dt>Farm</dt><dd data-profile="farm">Rahim Agro Farm</dd></div>
+                  <div><dt>Location</dt><dd data-profile="location">Bogura, Bangladesh</dd></div>
+                  <div><dt>Role</dt><dd>Farmer</dd></div>
+                </dl>
+                <button type="button" class="btn btn-outline btn-sm" id="edit-profile-btn">Edit Profile</button>
+              </div>
+            </article>
+
+            <!-- Quick actions -->
+            <div class="quick-actions">
+              <a href="#add-produce" class="quick-action">
+                <span class="qa-icon" aria-hidden="true">➕</span>
+                <span><strong>Add New Produce</strong><small>List a new crop for buyers</small></span>
+                <span class="qa-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#orders" class="quick-action">
+                <span class="qa-icon" aria-hidden="true">🧾</span>
+                <span><strong>View Orders</strong><small id="qa-orders-note">Review buyer orders</small></span>
+                <span class="qa-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#tracking" class="quick-action">
+                <span class="qa-icon" aria-hidden="true">🚚</span>
+                <span><strong>Track Orders</strong><small>Follow each order to delivery</small></span>
+                <span class="qa-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Summary numbers (calculated from the demo data by JavaScript) -->
+          <div class="stats-grid">
+            <article class="panel stat-card">
+              <p class="stat-label"><span aria-hidden="true">📦</span> Total Listed Products</p>
+              <p class="stat-value" id="stat-products">0</p>
+              <p class="stat-note" id="stat-products-note"></p>
+            </article>
+            <article class="panel stat-card">
+              <p class="stat-label"><span aria-hidden="true">⏳</span> Active Orders</p>
+              <p class="stat-value" id="stat-active">0</p>
+              <p class="stat-note" id="stat-active-note"></p>
+            </article>
+            <article class="panel stat-card">
+              <p class="stat-label"><span aria-hidden="true">✅</span> Completed Orders</p>
+              <p class="stat-value" id="stat-completed">0</p>
+              <p class="stat-note">Delivered to buyers</p>
+            </article>
+            <article class="panel stat-card">
+              <p class="stat-label"><span aria-hidden="true">⚖️</span> Total Available Produce</p>
+              <p class="stat-value" id="stat-quantity">0 kg</p>
+              <p class="stat-note">In active listings</p>
+            </article>
+          </div>
+
+          <div class="overview-lists">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Recently Added Products</h3>
+                <a href="#products" class="link-btn">View all</a>
+              </div>
+              <ul class="mini-list" id="recent-products"></ul>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Recent Orders</h3>
+                <a href="#orders" class="link-btn">View all</a>
+              </div>
+              <ul class="mini-list" id="recent-orders"></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ========== SECTION: ADD / EDIT PRODUCE ========== -->
+        <section class="dash-section" id="section-add-produce" aria-labelledby="form-title" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="form-title" tabindex="-1">Add Produce</h2>
+              <p id="form-subtitle">List a new product so buyers can find it. Fields marked <span class="required">*</span> are required.</p>
+            </div>
+          </div>
+
+          <form class="panel" id="produce-form" novalidate>
+            <div class="form-alert" id="form-alert" role="alert" hidden></div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="product-name">Product Name <span class="required">*</span></label>
+                <input type="text" id="product-name" placeholder="e.g. Tomato" maxlength="60" aria-describedby="product-name-error">
+                <p class="field-error" id="product-name-error"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="product-category">Product Category <span class="required">*</span></label>
+                <select id="product-category" aria-describedby="product-category-error">
+                  <option value="">Choose a category</option>
+                  <option>Vegetables</option>
+                  <option>Fruits</option>
+                  <option>Grains</option>
+                  <option>Other Agricultural Products</option>
+                </select>
+                <p class="field-error" id="product-category-error"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="product-quantity">Available Quantity <span class="required">*</span></label>
+                <input type="number" id="product-quantity" min="0" step="any" placeholder="e.g. 500" aria-describedby="product-quantity-error">
+                <p class="field-error" id="product-quantity-error"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="product-unit">Quantity Unit <span class="required">*</span></label>
+                <select id="product-unit" aria-describedby="product-unit-hint product-unit-error">
+                  <option value="kg">kg</option>
+                  <option value="quintal">quintal</option>
+                  <option value="ton">ton</option>
+                </select>
+                <p class="field-hint" id="product-unit-hint">1 quintal = 100 kg · 1 ton = 1,000 kg</p>
+                <p class="field-error" id="product-unit-error"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="product-price">Price per Unit (BDT) <span class="required">*</span></label>
+                <input type="number" id="product-price" min="0" step="any" placeholder="e.g. 45" aria-describedby="product-price-error">
+                <p class="field-error" id="product-price-error"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="product-location">Location <span class="required">*</span></label>
+                <input type="text" id="product-location" placeholder="e.g. Sherpur, Bogura" maxlength="80" aria-describedby="product-location-error">
+                <p class="field-error" id="product-location-error"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="product-harvest">Harvest Date <span class="required">*</span></label>
+                <input type="date" id="product-harvest" aria-describedby="product-harvest-error">
+                <p class="field-error" id="product-harvest-error"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="product-status">Listing Status</label>
+                <select id="product-status" aria-describedby="product-status-hint">
+                  <option value="Active">Active: visible to buyers</option>
+                  <option value="Paused">Paused: hidden from buyers</option>
+                </select>
+                <p class="field-hint" id="product-status-hint">Pause a listing when stock is reserved.</p>
+              </div>
+
+              <div class="form-field full">
+                <label for="product-description">Product Description <span class="required">*</span></label>
+                <textarea id="product-description" rows="4" maxlength="400" placeholder="Variety, quality grade, packaging, storage…" aria-describedby="product-description-error"></textarea>
+                <p class="field-error" id="product-description-error"></p>
+              </div>
+
+              <div class="form-field full">
+                <label for="product-image">Product Image (optional)</label>
+                <input type="file" id="product-image" accept="image/*" aria-describedby="product-image-hint product-image-error">
+                <p class="field-hint" id="product-image-hint">The image stays in your browser for a preview only. Nothing is uploaded. Max 5 MB.</p>
+                <p class="field-error" id="product-image-error"></p>
+                <div class="image-preview" id="image-preview" hidden>
+                  <img id="image-preview-img" src="" alt="Preview of the selected product image">
+                  <button type="button" class="btn btn-ghost btn-sm" id="remove-image-btn">Remove image</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="form-submit-btn">Add Product</button>
+              <button type="button" class="btn btn-ghost" id="form-reset-btn">Reset Form</button>
+              <button type="button" class="btn btn-outline" id="form-cancel-btn">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ========== SECTION: MY PRODUCTS ========== -->
+        <section class="dash-section" id="section-products" aria-labelledby="products-heading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="products-heading" tabindex="-1">My Products</h2>
+              <p>All produce you have listed on KrishiConnect.</p>
+            </div>
+            <a href="#add-produce" class="btn btn-primary btn-sm">+ Add Produce</a>
+          </div>
+
+          <div class="toolbar">
+            <label for="product-search" class="visually-hidden">Search products</label>
+            <input type="search" id="product-search" class="input search" placeholder="Search by name or location…">
+            <label for="product-filter" class="visually-hidden">Filter by category</label>
+            <select id="product-filter" class="input">
+              <option value="All">All categories</option>
+              <option>Vegetables</option>
+              <option>Fruits</option>
+              <option>Grains</option>
+              <option>Other Agricultural Products</option>
+            </select>
+            <p class="result-count" id="product-count" aria-live="polite"></p>
+          </div>
+
+          <div class="tile-grid" id="product-grid"></div>
+          <div class="empty-state" id="products-empty" hidden></div>
+        </section>
+
+        <!-- ========== SECTION: ORDERS ========== -->
+        <section class="dash-section" id="section-orders" aria-labelledby="orders-heading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="orders-heading" tabindex="-1">Orders</h2>
+              <p>Incoming orders from buyers. Accept, reject and update each order as it moves forward.</p>
+            </div>
+            <span class="demo-tag-inline">Sample orders</span>
+          </div>
+
+          <div class="toolbar">
+            <label for="order-search" class="visually-hidden">Search orders</label>
+            <input type="search" id="order-search" class="input search" placeholder="Search by order ID, buyer or product…">
+            <p class="result-count" id="order-count" aria-live="polite"></p>
+          </div>
+          <div class="chip-group" id="order-filters" role="group" aria-label="Filter orders by status"></div>
+
+          <div class="order-list" id="order-list"></div>
+          <div class="empty-state" id="orders-empty" hidden></div>
+        </section>
+
+        <!-- ========== SECTION: ORDER TRACKING ========== -->
+        <section class="dash-section" id="section-tracking" aria-labelledby="tracking-heading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="tracking-heading" tabindex="-1">Order Tracking</h2>
+              <p>Choose an order to see how far it has progressed.</p>
+            </div>
+          </div>
+
+          <div class="tracking-layout">
+            <article class="panel">
+              <div class="track-picker">
+                <label for="track-select">Choose an order</label>
+                <select id="track-select" class="input"></select>
+              </div>
+              <div id="track-summary"></div>
+            </article>
+
+            <article class="panel">
+              <div id="track-timeline" aria-live="polite"></div>
+              <p class="track-notice" role="note">
+                Demo tracking: Order progress is simulated and does not represent live GPS or real delivery updates.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== POP-UP DIALOGS ==================== -->
+
+  <!-- Product details -->
+  <dialog class="modal" id="details-dialog" aria-labelledby="details-title">
+    <div class="modal-head">
+      <h2 id="details-title">Product Details</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="details-body"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog>Close</button>
+      <button type="button" class="btn btn-primary btn-sm" id="details-edit-btn">Edit Product</button>
+    </div>
+  </dialog>
+
+  <!-- "Are you sure?" confirmation -->
+  <dialog class="modal" id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="modal-head">
+      <h2 id="confirm-title">Are you sure?</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-message"></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog>Cancel</button>
+      <button type="button" class="btn btn-danger btn-sm" id="confirm-ok-btn">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Edit profile (demo only) -->
+  <dialog class="modal" id="profile-dialog" aria-labelledby="profile-title">
+    <form id="profile-form" novalidate>
+      <div class="modal-head">
+        <h2 id="profile-title">Edit Profile</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="form-alert alert-info">Demo only: changes last until you reload the page.</p>
+        <div class="form-field">
+          <label for="profile-name">Farmer Name</label>
+          <input type="text" id="profile-name" maxlength="50" aria-describedby="profile-name-error">
+          <p class="field-error" id="profile-name-error"></p>
+        </div>
+        <div class="form-field">
+          <label for="profile-farm">Farm Name</label>
+          <input type="text" id="profile-farm" maxlength="60" aria-describedby="profile-farm-error">
+          <p class="field-error" id="profile-farm-error"></p>
+        </div>
+        <div class="form-field">
+          <label for="profile-location">Location</label>
+          <input type="text" id="profile-location" maxlength="60" aria-describedby="profile-location-error">
+          <p class="field-error" id="profile-location-error"></p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost btn-sm" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Small pop-up message for feedback after actions -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
